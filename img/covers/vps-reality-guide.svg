@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051122"/>
+      <stop offset="55%" stop-color="#0b2447"/>
+      <stop offset="100%" stop-color="#063442"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="76%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="20%" cy="80%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#orb1)"/>
+  <rect width="1200" height="630" fill="url(#orb2)"/>
+
+  <!-- Right side network node graphic -->
+  <g transform="translate(870, 300)">
+    <circle r="175" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle r="125" fill="none" stroke="#2dd4bf" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="8 8"/>
+    <circle r="72" fill="#0ea5e9" fill-opacity="0.1" stroke="url(#grad)" stroke-width="2.5"/>
+    <!-- Server rack icon -->
+    <rect x="-34" y="-36" width="68" height="20" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="-34" y="-10" width="68" height="20" rx="5" fill="#0f172a" stroke="#2dd4bf" stroke-width="2"/>
+    <rect x="-34" y="16" width="68" height="20" rx="5" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <circle cx="-20" cy="-26" r="3" fill="#38bdf8"/>
+    <circle cx="-20" cy="0" r="3" fill="#2dd4bf"/>
+    <circle cx="-20" cy="26" r="3" fill="#10b981"/>
+    <line x1="-8" y1="-26" x2="22" y2="-26" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-8" y1="0" x2="22" y2="0" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-8" y1="26" x2="22" y2="26" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Orbit nodes -->
+    <circle cx="-150" cy="-90" r="9" fill="#38bdf8"/>
+    <circle cx="155" cy="-75" r="8" fill="#10b981"/>
+    <circle cx="130" cy="118" r="10" fill="#2dd4bf"/>
+    <circle cx="-135" cy="110" r="7" fill="#38bdf8"/>
+    <line x1="-150" y1="-90" x2="-60" y2="-40" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+    <line x1="155" y1="-75" x2="60" y2="-30" stroke="#10b981" stroke-opacity="0.4" stroke-width="1.5"/>
+    <line x1="130" y1="118" x2="55" y2="50" stroke="#2dd4bf" stroke-opacity="0.4" stroke-width="1.5"/>
+  </g>
+
+  <!-- Left typography -->
+  <g transform="translate(84, 150)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="218" height="36" rx="18" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="109" y="24" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="1.5" fill="#7dd3fc">VPS · REALITY · BBR</text>
+
+    <text y="114" font-size="54" font-weight="800" fill="#f8fafc">2026 高性能</text>
+    <text y="184" font-size="54" font-weight="800" fill="url(#grad)">网络链路搭建攻略</text>
+
+    <text y="248" font-size="22" fill="#cbd5e1">CN2-GIA 选购 · Debian 初始化 · 3X-UI · VLESS Reality</text>
+
+    <g transform="translate(0, 300)">
+      <rect x="0" y="0" width="124" height="38" rx="10" fill="#0f172a" fill-opacity="0.7" stroke="#334155"/>
+      <text x="62" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#38bdf8">TLS 1.3</text>
+      <rect x="138" y="0" width="136" height="38" rx="10" fill="#0f172a" fill-opacity="0.7" stroke="#334155"/>
+      <text x="206" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#2dd4bf">TCP BBR</text>
+      <rect x="288" y="0" width="132" height="38" rx="10" fill="#0f172a" fill-opacity="0.7" stroke="#334155"/>
+      <text x="354" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#10b981">UFW 防护</text>
+    </g>
+  </g>
+</svg>

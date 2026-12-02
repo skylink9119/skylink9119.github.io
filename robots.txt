@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-Sitemap: https://skylink9119.github.io/sitemap.xml
+Sitemap: https://sky9119.cc/sitemap.xml

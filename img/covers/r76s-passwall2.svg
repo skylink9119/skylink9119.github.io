@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#051120"/>
+      <stop offset="50%" stop-color="#0c2240"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="76%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="25%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#orb1)"/>
+  <rect width="1200" height="630" fill="url(#orb2)"/>
+
+  <!-- Right side R76S router + split traffic diagram -->
+  <g transform="translate(880, 310)">
+    <!-- Split traffic paths -->
+    <path d="M-160 0 L-58 0" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6"/>
+    <path d="M58 -16 C115 -16 115 -88 180 -88" fill="none" stroke="#10b981" stroke-width="3.5"/>
+    <path d="M58 16 C115 16 115 88 180 88" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+    <!-- Router chip box -->
+    <rect x="-64" y="-64" width="128" height="128" rx="22" fill="#0f172a" stroke="url(#grad)" stroke-width="3"/>
+    <rect x="-42" y="-42" width="84" height="84" rx="12" fill="#0ea5e9" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.5"/>
+    <text y="-6" text-anchor="middle" font-family="Menlo, monospace" font-size="22" font-weight="800" fill="#f8fafc">R76S</text>
+    <text y="22" text-anchor="middle" font-family="Menlo, monospace" font-size="13" font-weight="600" fill="#7dd3fc">ARM64</text>
+    <!-- Traffic labels -->
+    <rect x="132" y="-114" width="126" height="44" rx="12" fill="#064e3b" fill-opacity="0.7" stroke="#10b981"/>
+    <text x="195" y="-87" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">CN 国内直连</text>
+    <rect x="132" y="68" width="126" height="44" rx="12" fill="#0c4a6e" fill-opacity="0.75" stroke="#38bdf8"/>
+    <text x="195" y="95" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="15" font-weight="700" fill="#7dd3fc">REALITY 代理</text>
+    <!-- Pins -->
+    <g stroke="#38bdf8" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round">
+      <line x1="-30" y1="-80" x2="-30" y2="-66"/>
+      <line x1="0" y1="-80" x2="0" y2="-66"/>
+      <line x1="30" y1="-80" x2="30" y2="-66"/>
+      <line x1="-30" y1="66" x2="-30" y2="80"/>
+      <line x1="0" y1="66" x2="0" y2="80"/>
+      <line x1="30" y1="66" x2="30" y2="80"/>
+    </g>
+  </g>
+
+  <!-- Left typography -->
+  <g transform="translate(84, 148)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="268" height="36" rx="18" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="134" y="24" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="1.2" fill="#7dd3fc">R76S · iStoreOS · PassWall2</text>
+
+    <text y="114" font-size="50" font-weight="800" fill="#f8fafc">R76S 安装 PassWall2</text>
+    <text y="182" font-size="50" font-weight="800" fill="url(#grad)">VLESS REALITY 分流</text>
+
+    <text y="248" font-size="22" fill="#cbd5e1">aarch64_generic · Xray Core · Vision 流控 · 国内外精准分流</text>
+
+    <g transform="translate(0, 300)">
+      <rect x="0" y="0" width="142" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="71" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#38bdf8">iStoreOS 24</text>
+      <rect x="156" y="0" width="146" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="229" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#2dd4bf">xtls-rprx-vision</text>
+      <rect x="316" y="0" width="128" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="380" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#10b981">透明代理</text>
+    </g>
+  </g>
+</svg>
