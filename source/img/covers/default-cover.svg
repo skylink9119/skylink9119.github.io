@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061224"/>
+      <stop offset="50%" stop-color="#0b223f"/>
+      <stop offset="100%" stop-color="#073142"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="22%" cy="28%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="80%" cy="68%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <path d="M0 430 C 260 310, 520 510, 820 370 C 980 295, 1100 320, 1200 280 L 1200 630 L 0 630 Z" fill="#0ea5e9" fill-opacity="0.08"/>
+  <path d="M0 500 C 320 390, 620 540, 920 420 C 1060 365, 1140 390, 1200 370 L 1200 630 L 0 630 Z" fill="#10b981" fill-opacity="0.09"/>
+  <g stroke="url(#line)" stroke-opacity="0.35" fill="none">
+    <circle cx="960" cy="180" r="110" stroke-width="1.5"/>
+    <circle cx="960" cy="180" r="72" stroke-width="1" stroke-dasharray="6 6"/>
+    <circle cx="960" cy="180" r="34" stroke-width="1.5"/>
+  </g>
+  <circle cx="960" cy="180" r="8" fill="#38bdf8"/>
+  <circle cx="850" cy="180" r="5" fill="#2dd4bf"/>
+  <circle cx="1070" cy="180" r="5" fill="#10b981"/>
+  <g transform="translate(96, 230)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="96" height="6" rx="3" fill="url(#line)"/>
+    <text y="76" font-size="64" font-weight="800" letter-spacing="4" fill="#f8fafc">SKYLINE</text>
+    <text y="128" font-size="26" font-weight="400" letter-spacing="2" fill="#94a3b8">网络链路 · 服务器运维 · 软路由与效率工具</text>
+  </g>
+</svg>

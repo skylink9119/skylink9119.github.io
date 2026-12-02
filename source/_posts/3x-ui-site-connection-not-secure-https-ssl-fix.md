@@ -6,8 +6,10 @@ tags: [3x-ui, HTTPS, SSL证书, Let's Encrypt, Cloudflare, Nginx]
 categories: [技术教程, 服务器运维]
 keywords: 3x-ui连接不安全,3x-ui HTTPS,3x-ui SSL证书,此站点的连接不安全,ERR_CERT_COMMON_NAME_INVALID,ERR_CERT_AUTHORITY_INVALID,3x-ui证书申请
 description: 3x-ui 面板提示“此站点的连接不安全”的原因与解决方法，涵盖域名解析、Let's Encrypt 证书、裸 IP 证书、Cloudflare DNS 验证、反向代理及常见证书错误排查。
+cover: /img/covers/3x-ui-ssl-fix.svg
 ai: 本文面向 3x-ui 新手，解释浏览器“不安全”提示的原因，并提供域名证书、IP 证书和反向代理三种修复方案及验证命令。
 aside: true
+toc: true
 ---
 
 ## 📖 前言

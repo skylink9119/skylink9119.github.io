@@ -6,6 +6,7 @@ tags: [R76S, iStoreOS, PassWall2, Xray, VLESS, REALITY, Vision]
 categories: [技术教程, 网络链路]
 keywords: R76S PassWall2教程,iStoreOS安装PassWall2,aarch64_generic,VLESS REALITY Vision,PassWall2国内外分流,Xray分流教程
 description: R76S 与 iStoreOS 24.10.8 安装配置 PassWall2 26.9.2 全流程，覆盖 ARM64 依赖、中文包、Xray Core、自建 VLESS REALITY Vision 节点、CN 国内直连分流和常见故障排查。
+cover: /img/covers/r76s-passwall2.svg
 ai: 本文从零演示 R76S 安装 PassWall2、配置 Xray VLESS REALITY Vision 自建节点，并实现国内直连、其他流量代理，附 OpenClash 冲突处理、DNS、FakeDNS、备份和重装方法。
 aside: true
 toc: true
@@ -21,26 +22,6 @@ toc: true
     allowfullscreen>
   </iframe>
 </div>
-
-<style>
-.passwall2-video-container {
-    position: relative;
-    width: 100%;
-    padding-top: 56.25%;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    margin-bottom: 20px;
-}
-.passwall2-video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-}
-</style>
 
 {% btn 'https://youtu.be/bK5zV9IRT90', ' 在 YouTube 观看完整视频 ', 'fab fa-youtube', 'red larger' %}
 {% btn 'https://www.youtube.com/@guo1986', ' 订阅 Skyline YouTube 频道 ', 'fab fa-youtube', 'blue larger' %}

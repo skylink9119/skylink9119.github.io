@@ -1,50 +1,55 @@
 ---
-title: {{ title }} #【必需】页面标题
-date: {{ date }} #【必需】页面创建日期
-updated: #【可选】页面更新日期
-tags: #【可选】文章标签
-categories: #【可选】文章分类
-keywords: #【可选】文章关键字
-description: #【可选】文章描述
-top: # 1 置顶
-top_img: #【可选】文章顶部图片
-comments: #【可选】显示文章评论模块(默认 true)
-cover: https://img.090227.xyz/file/ae62475a131f3734a201c.png #【可选】文章缩略图(如果没有设置 top_img,文章页顶部将显示缩略图，可设为 false/图片地址/留空)
-toc: #【可选】显示文章 TOC(默认为设置中 toc 的 enable 配置)
-toc_number: #【可选】显示 toc_number(默认为设置中 toc 的 number 配置)
-toc_style_simple: #【可选】显示 toc 简洁模式
-copyright: #【可选】显示文章版权模块(默认为设置中 post_copyright 的 enable 配置)
-copyright_author: #【可选】文章版权模块的文章作者
-copyright_author_href: #【可选】文章版权模块的文章作者链接
-copyright_url: #【可选】文章版权模块的文章作者链接
-copyright_info: #【可选】文章版权模块的版权声明文字
-mathjax: #【可选】显示 mathjax(当设置 mathjax 的 per_page: false 时，才需要配置，默认 false)
-katex: #【可选】显示 katex(当设置 katex 的 per_page: false 时，才需要配置，默认 false)
-aplayer: #【可选】在需要的页面加载 aplayer 的 js 和 css,请参考文章下面的音乐 配置
-highlight_shrink: #【可选】配置代码框是否展开(true/false)(默认为设置中 highlight_shrink 的配置)
-aside: #【可选】显示侧边栏 (默认 true)
-swiper_index: 10 #【可选】首页轮播图配置 index 索引，数字越小越靠前
-top_group_index: 10 #【可选】首页右侧卡片组配置, 数字越小越靠前
-ai: #【可选】文章ai摘要
-background: "#fff" #【可选】文章主色，必须是16进制颜色且有6位，不可缩减，例如#ffffff 不可写成#fff
+title: {{ title }}
+date: {{ date }}
+updated: {{ date }}
+# 建议新建文章使用英文短横线 slug 文件名（如 vps-reality-guide.md），利于搜索引擎收录与 URL 分享
+tags:
+  - 标签1
+categories:
+  - 技术教程
+# SEO 核心字段（建议每篇认真填写：description 控制在 80~150 字，包含主关键词）
+keywords: 关键词1, 关键词2, 关键词3
+description: 请用 80~150 字清晰概括本文解决的核心问题、适用环境与最终效果。
+# 封面图（留空将自动使用 /img/covers/default-cover.svg）
+cover: /img/covers/default-cover.svg
+# 可选：置顶权重（数字越大越靠前，如 sticky: 10）
+# sticky:
+aside: true
+toc: true
+comments: true
 ---
 
+<!-- 如需嵌入 YouTube 视频，直接使用统一的 .video-container（样式已内置在 custom.css，无需重复写 <style>） -->
+<!--
 <div class="video-container">
-[up主专用，视频内嵌代码贴在这]
+  <iframe
+    src="https://www.youtube.com/embed/VIDEO_ID"
+    title="{{ title }}"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+  </iframe>
 </div>
+-->
 
-<style>
-.video-container {
-    position: relative;
-    width: 100%;
-    padding-top: 56.25%; /* 16:9 aspect ratio (height/width = 9/16 * 100%) */
-}
+## 📖 前言
 
-.video-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-}
-</style>
+在这里简要介绍背景、适用软硬件环境以及读者完成后能达到的效果。
+
+<!-- more -->
+
+## 一、准备工作
+
+- 环境要求：
+- 所需工具：
+
+## 二、详细操作步骤
+
+```bash
+# 在此处贴入可复现命令
+```
+
+## 三、常见问题排查
+
+## 🏁 总结

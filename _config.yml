@@ -1,8 +1,8 @@
 # ===== 站点基本信息 =====
-title: skyline
-subtitle: '记录生活，分享技术'
-description: '一个热爱技术与生活的个人博客，分享编程、工具脚本和日常思考。'
-keywords: 博客,技术,编程,脚本,skyline
+title: Skyline
+subtitle: '网络链路、软路由与服务器运维实战指南'
+description: 'Skyline 技术博客，专注分享高性能 VPS 部署、Linux 服务器运维、3x-ui HTTPS/SSL 证书配置、VLESS Reality 协议、R76S iStoreOS 与 PassWall2 软路由分流及效率工具的实战教程。'
+keywords: Skyline,技术博客,VPS教程,Linux运维,3x-ui,VLESS Reality,iStoreOS,PassWall2,R76S软路由,HTTPS SSL证书,BBR加速,网络优化
 author: sky
 language: zh-CN
 timezone: Asia/Shanghai
@@ -11,18 +11,66 @@ timezone: Asia/Shanghai
 url: https://skylink9119.github.io
 root: /
 
+# 保持既有文章 URL 结构不变，避免已有收录链接失效
 permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: false
+  trailing_html: false
 
+# ===== 目录与渲染设置 =====
 source_dir: source
 public_dir: public
-
 tag_dir: tags
 archive_dir: archives
 category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+  - robots.txt
+  - manifest.webmanifest
+  - 'script/**'
 
+# ===== 写作与链接设置 =====
+new_post_name: :title.md
 default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+meta_generator: false
 
+# ===== 日期与时间格式 =====
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'mtime'
+
+# ===== 主题 =====
 theme: butterfly
+
+# ===== Markdown 渲染优化 =====
+marked:
+  gfm: true
+  pedantic: false
+  breaks: true
+  smartLists: true
+  smartypants: true
+  headerIds: true
+  modifyAnchors: ''
+  autolink: true
+  mangle: true
+  prependRoot: true
+  postAsset: false
+  external_link:
+    enable: false
+    exclude: []
+    nofollow: false
 
 # ===== 代码高亮 =====
 highlight:
@@ -33,20 +81,47 @@ highlight:
   wrap: true
   hljs: false
 
-# ===== 首页文章数量 =====
+# ===== 首页 / 归档 / 分类 / 标签分页 =====
 index_generator:
   path: ''
   per_page: 10
   order_by: -date
 
-# ===== 搜索插件（需要安装 hexo-generator-searchdb） =====
+archive_generator:
+  per_page: 20
+  yearly: true
+  monthly: true
+  daily: false
+
+category_generator:
+  per_page: 10
+
+tag_generator:
+  per_page: 10
+
+# ===== 本地搜索（hexo-generator-searchdb） =====
 search:
   path: search.xml
   field: post
-  format: html
+  content: true
+  format: striptags
   limit: 10000
 
+# ===== SEO 站点地图与 RSS 订阅（由 scripts/seo-sitemap-feed.js 原生驱动） =====
+sitemap:
+  path: sitemap.xml
+  rel: false
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: true
+  order_by: -date
+
+# ===== 部署配置 =====
 deploy:
   type: git
   repo: git@github.com:skylink9119/skylink9119.github.io.git
-  branch: main  # 或者是你仓库显示的主分支名
+  branch: main

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061322"/>
+      <stop offset="50%" stop-color="#0d253f"/>
+      <stop offset="100%" stop-color="#06373a"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="78%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="18%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#2dd4bf" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#orb1)"/>
+  <rect width="1200" height="630" fill="url(#orb2)"/>
+
+  <!-- Right side HTTPS shield & lock illustration -->
+  <g transform="translate(880, 315)">
+    <circle r="170" fill="none" stroke="#10b981" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle r="130" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="10 6"/>
+    <!-- Shield -->
+    <path d="M0 -105 L82 -68 V8 C82 64 44 102 0 120 C-44 102 -82 64 -82 8 V-68 Z" fill="#0f172a" fill-opacity="0.88" stroke="url(#shieldGrad)" stroke-width="3.5"/>
+    <!-- Padlock inside shield -->
+    <path d="M-24 -12 V-28 C-24 -42 -13 -52 0 -52 C13 -52 24 -42 24 -28 V-12" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-34" y="-12" width="68" height="54" rx="10" fill="url(#shieldGrad)"/>
+    <path d="M-12 16 L-3 25 L16 6" fill="none" stroke="#061322" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- HTTPS badge -->
+    <rect x="-66" y="138" width="132" height="32" rx="16" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.6"/>
+    <text y="159" text-anchor="middle" font-family="Menlo, monospace" font-size="14" font-weight="700" fill="#6ee7b7">HTTPS SECURE</text>
+  </g>
+
+  <!-- Left typography -->
+  <g transform="translate(84, 148)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif">
+    <rect x="0" y="0" width="248" height="36" rx="18" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="124" y="24" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="1.2" fill="#6ee7b7">3X-UI · HTTPS · SSL 证书</text>
+
+    <text y="114" font-size="50" font-weight="800" fill="#f8fafc">解决「连接不安全」</text>
+    <text y="182" font-size="50" font-weight="800" fill="url(#shieldGrad)">HTTPS / SSL 完整教程</text>
+
+    <text y="248" font-size="22" fill="#cbd5e1">Let's Encrypt · 裸 IP 证书 · Cloudflare DNS · Nginx 反代</text>
+
+    <g transform="translate(0, 300)">
+      <rect x="0" y="0" width="150" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="75" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#6ee7b7">fullchain.pem</text>
+      <rect x="164" y="0" width="136" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="232" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#38bdf8">acme.sh</text>
+      <rect x="314" y="0" width="130" height="38" rx="10" fill="#0f172a" fill-opacity="0.72" stroke="#334155"/>
+      <text x="379" y="24" text-anchor="middle" font-size="15" font-weight="600" fill="#2dd4bf">故障排查</text>
+    </g>
+  </g>
+</svg>

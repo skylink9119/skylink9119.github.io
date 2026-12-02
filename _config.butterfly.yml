@@ -1,5 +1,5 @@
 # --------------------------------------
-# Hexo Butterfly Theme Configuration (优化版)
+# Hexo Butterfly Theme Configuration (Aurora Glass 美化 & SEO 优化版)
 # 文档: https://butterfly.js.org/
 # --------------------------------------
 
@@ -11,39 +11,43 @@ nav:
   logo:
   display_title: true
   display_post_title: true
-  fixed: true   # ✅ 优化：导航栏固定在顶部，提升用户体验
+  fixed: true
 
 menu:
-  首页: / || fas fa-home
+  首页: / || fas fa-house
   文章: /archives/ || fas fa-book-open
+  文档: /docs/ || fas fa-compass
   分类: /categories/ || fas fa-folder-open
   标签: /tags/ || fas fa-tags
-  # 测试脚本: /script/ || fas fa-terminal  # 如需保留测试页面请取消注释
+  工具: /plugins/ || fas fa-toolbox
+  关于: /about/ || fas fa-user-astronaut
 
 # --------------------------------------
 # 代码块设置
 # --------------------------------------
 
 code_blocks:
-  theme: darker         # ✅ 优化：deeper 暗色主题，更好看
-  macStyle: true        # ✅ 优化：macOS 风格代码块标题栏
-  height_limit: 400     # ✅ 优化：超长代码折叠，页面更简洁
+  theme: darker
+  macStyle: true
+  height_limit: 420
   word_wrap: false
   copy: true
   language: true
   shrink: false
-  fullpage: false
+  fullpage: true
 
 # --------------------------------------
-# 社交链接（按需填写）
+# 社交链接
 # --------------------------------------
 
 social:
-  fab fa-github: https://github.com/skylink9119 || Github || '#24292e'
-  fas fa-envelope: mailto:sky13712559955@gmail.com || Email || '#4a7dbe'
+  fab fa-github: https://github.com/skylink9119 || GitHub || '#24292e'
+  fab fa-youtube: https://www.youtube.com/@guo1986 || YouTube || '#ff0000'
+  fas fa-envelope: mailto:sky13712559955@gmail.com || Email || '#0ea5e9'
+  fas fa-rss: /atom.xml || RSS 订阅 || '#f97316'
 
 # --------------------------------------
-# 图片设置
+# 图片设置（全部指向有效本地资源，杜绝 404）
 # --------------------------------------
 
 favicon: /img/favicon.png
@@ -53,12 +57,12 @@ avatar:
   effect: false
 
 disable_top_img: false
-default_top_img:
+default_top_img: /img/covers/default-cover.svg
 index_img: /img/home-bg.jpg
-archive_img:
-tag_img:
+archive_img: /img/covers/default-cover.svg
+tag_img: /img/covers/default-cover.svg
 tag_per_img:
-category_img:
+category_img: /img/covers/default-cover.svg
 category_per_img:
 footer_img: false
 background:
@@ -68,16 +72,17 @@ cover:
   aside_enable: true
   archives_enable: true
   default_cover:
+    - /img/covers/default-cover.svg
 
 error_img:
-  flink: /img/friend_404.gif
-  post_page: /img/404.jpg
+  flink: /img/icon.jpg
+  post_page: /img/covers/default-cover.svg
 
-# ✅ 优化：启用自定义 404 页面
+# 自定义 404 页面
 error_404:
   enable: true
-  subtitle: '页面找不到了'
-  background: /img/error-page.png
+  subtitle: '页面走丢了，去首页或使用站内搜索看看吧'
+  background: /img/error-page.svg
 
 # --------------------------------------
 # 文章元信息设置
@@ -85,10 +90,10 @@ error_404:
 
 post_meta:
   page:
-    date_type: created
+    date_type: both
     date_format: date
     categories: true
-    tags: false
+    tags: true
     label: true
   post:
     position: left
@@ -102,24 +107,29 @@ post_meta:
 # 首页设置
 # --------------------------------------
 
-index_site_info_top:
-index_top_img_height:
+index_site_info_top: 42%
+index_top_img_height: 82vh
 
-# ✅ 优化：开启首页打字机副标题效果
+# 首页打字机副标题
 subtitle:
   enable: true
   effect: true
   typed_option:
+    typeSpeed: 65
+    backSpeed: 35
+    backDelay: 1800
+    loop: true
   source: false
   sub:
-    - '记录生活，分享技术'
-    - '欢迎来到我的博客'
+    - '网络链路、软路由与服务器运维实战指南'
+    - '从零构建稳定、安全、高效的数字基础设施'
+    - '记录技术折腾，分享可复现的保姆级教程'
 
 index_layout: 3
 
 index_post_content:
-  method: 2       # ✅ 优化：优先显示自定义摘要，否则自动截取
-  length: 300
+  method: 2
+  length: 180
 
 # --------------------------------------
 # 文章页设置
@@ -127,15 +137,15 @@ index_post_content:
 
 toc:
   post: true
-  page: false
-  number: true
-  expand: true    # ✅ 优化：目录默认展开，方便阅读
+  page: true
+  number: false
+  expand: true
   style_simple: false
   scroll_percent: true
 
 post_copyright:
   enable: true
-  decode: false
+  decode: true
   author_href: https://github.com/skylink9119
   license: CC BY-NC-SA 4.0
   license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
@@ -152,18 +162,18 @@ post_edit:
 related_post:
   enable: true
   limit: 6
-  date_type: created
+  date_type: updated
 
 post_pagination: 1
 
-# ✅ 优化：超过 365 天的文章显示过时提醒
+# 超过 365 天的文章显示时效性提示
 noticeOutdate:
   enable: true
   style: flat
   limit_day: 365
   position: top
-  message_prev: 本文已有
-  message_next: 天未更新，内容可能已过时，请以最新资料为准。
+  message_prev: 本文最后更新已超过
+  message_next: 天，部分命令、软件版本或网络环境可能已变化，请结合最新官方文档核对。
 
 # --------------------------------------
 # 页脚设置
@@ -176,8 +186,8 @@ footer:
     since: 2025
   copyright:
     enable: true
-    version: true
-  custom_text:
+    version: false
+  custom_text: '<a href="/sitemap.xml" title="站点地图">Sitemap</a> · <a href="/atom.xml" title="RSS 订阅">RSS 订阅</a> · <a href="/docs/" title="教程文档">文档中心</a> · <a href="https://www.youtube.com/@guo1986" target="_blank" rel="noopener noreferrer">YouTube 频道</a>'
 
 # --------------------------------------
 # 侧边栏设置
@@ -187,7 +197,7 @@ aside:
   enable: true
   hide: false
   button: true
-  mobile: false    # ✅ 优化：移动端关闭侧边栏，节省空间
+  mobile: false
   position: right
   display:
     archive: true
@@ -195,19 +205,19 @@ aside:
     category: true
   card_author:
     enable: true
-    description: '热爱技术与生活'   # ✅ 优化：填写作者简介
+    description: '专注 VPS 部署、软路由分流、HTTPS 安全与 Linux 实战教程'
     button:
       enable: true
-      icon: fab fa-github
-      text: GitHub
-      link: https://github.com/skylink9119
+      icon: fab fa-youtube
+      text: 订阅 YouTube 频道
+      link: https://www.youtube.com/@guo1986
   card_announcement:
     enable: true
-    content: '欢迎来到我的博客！这里记录技术笔记与生活点滴。'   # ✅ 优化：更有意义的公告
+    content: '👋 欢迎来到 <strong>Skyline</strong>！这里持续更新 VPS 链路优化、3x-ui 安全配置与 R76S/iStoreOS 软路由实战笔记，欢迎点击右上角搜索或订阅 <a href="/atom.xml">RSS</a>。'
   card_recent_post:
     enable: true
     limit: 5
-    sort: date
+    sort: updated
     sort_order:
   card_newest_comments:
     enable: false
@@ -223,15 +233,21 @@ aside:
   card_tags:
     enable: true
     limit: 40
-    color: true    # ✅ 优化：标签彩色显示
+    color: true
     custom_colors:
-    orderby: random
-    order: 1
+      - '#0ea5e9'
+      - '#10b981'
+      - '#0284c7'
+      - '#14b8a6'
+      - '#6366f1'
+      - '#0891b2'
+    orderby: length
+    order: -1
     sort_order:
   card_archives:
     enable: true
     type: monthly
-    format: YYYY年MM月   # ✅ 优化：中文格式
+    format: YYYY年MM月
     order: -1
     limit: 8
     sort_order:
@@ -245,13 +261,13 @@ aside:
     post_count: true
     last_push_date: true
     sort_order:
-    runtime_date:
+    runtime_date: 2025-01-01
 
 # --------------------------------------
 # 右下角按钮
 # --------------------------------------
 
-rightside_bottom:
+rightside_bottom: 42px
 
 translate:
   enable: false
@@ -263,42 +279,43 @@ translate:
 
 readmode: true
 
-# ✅ 优化：暗黑模式跟随系统
+# 暗黑模式跟随系统 + 一键切换
 darkmode:
   enable: true
   button: true
-  autoChangeMode: 1   # 跟随系统深色模式
+  autoChangeMode: 1
   start:
   end:
 
-rightside_scroll_percent: true   # ✅ 优化：右下角显示滚动进度
+rightside_scroll_percent: true
 
+# 将深浅色切换放到常显按钮区，减少点击层级
 rightside_item_order:
-  enable: false
-  hide:
-  show:
+  enable: true
+  hide: readmode,hideAside
+  show: darkmode,toc,comment
 
-rightside_config_animation: true
+rightside_config_animation: false
 
 # --------------------------------------
 # 全局设置
 # --------------------------------------
 
 anchor:
-  auto_update: true    # ✅ 优化：滚动时自动更新 URL
+  auto_update: true
   click_to_scroll: true
 
-photofigcaption: true   # ✅ 优化：显示图片标题
+photofigcaption: true
 
 copy:
   enable: true
   copyright:
-    enable: true         # ✅ 优化：复制时附加版权信息
+    enable: true
     limit_count: 150
 
-# ✅ 优化：开启字数统计（需安装 hexo-wordcount：npm install hexo-wordcount --save）
+# 开启字数与阅读时长统计（已由 scripts/seo-sitemap-feed.js 内置兼容实现，无需额外安装插件）
 wordcount:
-  enable: false   # 安装插件后改为 true
+  enable: true
   post_wordcount: true
   min2read: true
   total_wordcount: true
@@ -326,16 +343,15 @@ math:
 # 搜索设置
 # --------------------------------------
 
-# ✅ 优化：开启本地搜索
 search:
   use: local_search
-  placeholder: '搜索文章...'
+  placeholder: '搜索 VPS、3x-ui、PassWall2、SSL...'
 
   algolia_search:
     hitsPerPage: 6
 
   local_search:
-    preload: true        # ✅ 优化：预加载搜索数据
+    preload: true
     top_n_per_article: 2
     unescape: false
     pagination:
@@ -356,19 +372,19 @@ search:
 share:
   use: sharejs
   sharejs:
-    sites: facebook,x,wechat,weibo,qq
+    sites: x,wechat,weibo,qq
 
   addtoany:
-    item: facebook,x,wechat,sina_weibo,facebook_messenger,email,copy_link
+    item: facebook,x,wechat,sina_weibo,email,copy_link
 
 # --------------------------------------
-# 评论系统（按需配置一种）
+# 评论系统（按需启用，推荐 Giscus 或 Twikoo）
 # --------------------------------------
 
 comments:
   use:
   text: true
-  lazyload: true    # ✅ 优化：懒加载评论
+  lazyload: true
   count: false
   card_post_count: false
 
@@ -467,7 +483,7 @@ crisp:
   website_id:
 
 # --------------------------------------
-# 统计分析（按需配置）
+# 统计分析（按需填写 ID 即可启用）
 # --------------------------------------
 
 baidu_analytics:
@@ -508,35 +524,38 @@ ad:
   post:
 
 # --------------------------------------
-# 站点验证
+# 搜索引擎站点验证（在各平台获取后取消注释并填入）
 # --------------------------------------
 
 site_verification:
   # - name: google-site-verification
-  #   content: xxxxxx
+  #   content: 你的Google验证代码
+  # - name: msvalidate.01
+  #   content: 你的Bing验证代码
+  # - name: baidu-site-verification
+  #   content: 你的百度验证代码
 
 # --------------------------------------
-# 美化 / 视觉效果
+# 美化 / 视觉效果（Aurora Glass 极光配色系统）
 # --------------------------------------
 
-# ✅ 优化：自定义主题色（清新蓝绿风格）
 theme_color:
   enable: true
-  main: "#49B1F5"
-  paginator: "#00c4b6"
-  button_hover: "#FF7242"
-  text_selection: "#00c4b6"
-  link_color: "#3b6be0"
-  meta_color: "#858585"
-  hr_color: "#A4D8FA"
-  code_foreground: "#F47466"
-  code_background: "rgba(27, 31, 35, .05)"
-  toc_color: "#00c4b6"
-  blockquote_padding_color: "#49b1f5"
-  blockquote_background_color: "#49b1f5"
-  scrollbar_color: "#49b1f5"
-  meta_theme_color_light: "ffffff"
-  meta_theme_color_dark: "#0d0d0d"
+  main: "#0ea5e9"
+  paginator: "#10b981"
+  button_hover: "#0284c7"
+  text_selection: "#10b981"
+  link_color: "#0284c7"
+  meta_color: "#64748b"
+  hr_color: "#bae6fd"
+  code_foreground: "#e11d48"
+  code_background: "rgba(14, 165, 233, 0.08)"
+  toc_color: "#0ea5e9"
+  blockquote_padding_color: "#0ea5e9"
+  blockquote_background_color: "#0ea5e9"
+  scrollbar_color: "#0ea5e9"
+  meta_theme_color_light: "#f4f7fb"
+  meta_theme_color_dark: "#0b1120"
 
 category_ui:
 tag_ui:
@@ -549,36 +568,34 @@ mask:
   header: true
   footer: true
 
-# ✅ 优化：开启加载进度条
 preloader:
   enable: true
-  source: 2        # pace 进度条，更轻量
+  source: 2
   pace_css_url:
 
 enter_transitions: true
 
 display_mode: light
 
-# ✅ 优化：开启文章美化（给标题加图标）
 beautify:
   enable: true
   field: post
   title_prefix_icon: '\f0c1'
-  title_prefix_icon_color: '#F47466'
+  title_prefix_icon_color: '#0ea5e9'
 
-# 字体设置（按需修改）
+# 现代化系统字体栈（零额外字体下载延迟，兼顾高颜值与 Core Web Vitals）
 font:
-  global_font_size:
-  code_font_size:
-  font_family:
-  code_font_family:
+  global_font_size: 15px
+  code_font_size: 13.5px
+  font_family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  code_font_family: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
 
 blog_title_font:
   font_link:
   font_family:
 
 hr_icon:
-  enable: true
+  enable: false
   icon:
   icon_top:
 
@@ -588,7 +605,6 @@ activate_power_mode:
   shake: true
   mobile: false
 
-# 背景特效（按需开启，建议只开一个）
 canvas_ribbon:
   enable: false
   size: 150
@@ -629,7 +645,6 @@ clickShowText:
 # 图片灯箱
 # --------------------------------------
 
-# ✅ 优化：开启图片灯箱，点击图片放大查看
 lightbox: medium_zoom
 
 # --------------------------------------
@@ -668,58 +683,62 @@ chartjs:
     dark: 'transparent'
 
 note:
-  style: flat
+  style: modern
   icons: true
-  border_radius: 3
+  border_radius: 8
   light_bg_offset: 0
 
 # --------------------------------------
-# 其他性能设置
+# 性能与 SEO 设置
 # --------------------------------------
 
-# ✅ 优化：开启 PJAX，页面切换更流畅（单页应用体验）
 pjax:
   enable: true
   exclude:
+    - /script/
 
 aplayerInject:
   enable: false
   per_page: true
 
-# ✅ 优化：开启 Snackbar 通知提示
 snackbar:
   enable: true
   position: bottom-left
-  bg_light: '#49b1f5'
-  bg_dark: '#1f1f1f'
+  bg_light: '#0ea5e9'
+  bg_dark: '#1e293b'
 
-# ✅ 优化：开启 instant.page，鼠标悬停即预加载
 instantpage: true
 
-# ✅ 优化：开启懒加载，加快首屏速度
+# 使用浏览器原生懒加载，保留真实 img src，既提速又利于搜索引擎图片收录
 lazyload:
   enable: true
-  native: false
+  native: true
   field: site
   placeholder:
   blur: false
 
+# PWA 图标与清单（提升移动体验与 Lighthouse 评分）
 pwa:
-  enable: false
-  manifest:
-  apple_touch_icon:
-  favicon_32_32:
-  favicon_16_16:
-  mask_icon:
+  enable: true
+  manifest: /manifest.webmanifest
+  apple_touch_icon: /img/apple-touch-icon.png
+  favicon_32_32: /img/favicon.png
+  favicon_16_16: /img/favicon.png
+  mask_icon: /img/favicon.svg
 
+# Open Graph & Twitter Card
 Open_Graph_meta:
   enable: true
   option:
+    twitter_card: summary_large_image
 
-# ✅ 优化：开启结构化数据，有助于 Google 搜索展示
+# JSON-LD 结构化数据（并由 scripts/seo-enhancer.js 进一步增强）
 structured_data:
   enable: true
   alternate_name:
+    - skyline
+    - Skyline 技术博客
+    - Skyline YouTube 技术频道
 
 css_prefix: true
 
@@ -727,6 +746,7 @@ inject:
   head:
     - <link rel="stylesheet" href="/css/custom.css">
   bottom:
+    - <script defer src="/js/custom.js"></script>
 
 CDN:
   internal_provider: local

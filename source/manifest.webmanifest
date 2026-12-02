@@ -1,0 +1,28 @@
+{
+  "name": "Skyline 技术博客",
+  "short_name": "Skyline",
+  "description": "专注分享高性能 VPS 部署、Linux 服务器运维、3x-ui HTTPS 证书、VLESS Reality 协议与软路由实战教程。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0ea5e9",
+  "icons": [
+    {
+      "src": "/img/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

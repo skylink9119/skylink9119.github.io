@@ -1,308 +1,690 @@
-/* =============================================
-   Butterfly 主题自定义样式 - custom.css
-   ============================================= */
+/* =========================================================================
+   Skyline Blog — Aurora Glass 极光玻璃态视觉体系 (Light & Dark Harmonized)
+   兼容 Hexo Butterfly 5.x + PJAX
+   ========================================================================= */
 
-/* -----------------------------------------------
-   1. 代码块样式
------------------------------------------------ */
+/* -------------------------------------------------------------------------
+   1. 设计变量（浅色 / 深色双主题统一配色）
+------------------------------------------------------------------------- */
+:root {
+  --aurora-primary: #0ea5e9;
+  --aurora-primary-deep: #0284c7;
+  --aurora-secondary: #10b981;
+  --aurora-teal: #14b8a6;
+  --aurora-gradient: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  --aurora-gradient-soft: linear-gradient(135deg, rgba(14, 165, 233, 0.12) 0%, rgba(16, 185, 129, 0.12) 100%);
 
-/* 代码块顶部工具栏背景 */
-#article-container figure.highlight > .highlight-tools {
-    background: #2d2d2d !important;
-    height: 38px !important;
-    padding: 0 10px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  --sky-canvas: #f4f7fb;
+  --sky-surface: rgba(255, 255, 255, 0.94);
+  --sky-surface-solid: #ffffff;
+  --sky-border: rgba(15, 23, 42, 0.07);
+  --sky-border-hover: rgba(14, 165, 233, 0.35);
+  --sky-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --sky-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.09);
+  --sky-shadow-hover: 0 16px 36px rgba(14, 165, 233, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --sky-table-head: #f0f7ff;
+  --sky-table-stripe: #f8fafc;
+  --sky-table-hover: #edf6ff;
+  --sky-code-header: #1e2433;
+  --sky-radius-card: 16px;
+  --sky-radius-sm: 10px;
 }
 
-/* 语言标识样式 */
-#article-container figure.highlight .code-lang {
-    text-transform: uppercase;
-    font-weight: bold;
-    color: #d0d0d0;
-    font-size: 13px;
+[data-theme='dark'] {
+  --aurora-primary: #38bdf8;
+  --aurora-primary-deep: #0ea5e9;
+  --aurora-secondary: #34d399;
+  --aurora-teal: #2dd4bf;
+
+  --sky-canvas: #0b1120;
+  --sky-surface: rgba(17, 24, 39, 0.9);
+  --sky-surface-solid: #111827;
+  --sky-border: rgba(148, 163, 184, 0.12);
+  --sky-border-hover: rgba(56, 189, 248, 0.4);
+  --sky-shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.28);
+  --sky-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --sky-shadow-hover: 0 16px 38px rgba(14, 165, 233, 0.18), 0 6px 16px rgba(0, 0, 0, 0.4);
+  --sky-table-head: rgba(30, 41, 59, 0.95);
+  --sky-table-stripe: rgba(30, 41, 59, 0.42);
+  --sky-table-hover: rgba(56, 189, 248, 0.1);
+  --sky-code-header: #151b26;
 }
 
-/* 复制按钮样式 */
-#article-container figure.highlight .copy-notice {
-    background-color: #ff7242 !important;
-    color: #ffffff !important;
-    border-radius: 4px !important;
-    padding: 3px 8px !important;
-    opacity: 1 !important;
-    cursor: pointer;
-    transition: background 0.2s ease;
-    font-size: 12px;
-}
-
-/* 复制按钮悬停效果 */
-#article-container figure.highlight .copy-notice:hover {
-    background-color: #e65a2d !important;
-}
-
-/* -----------------------------------------------
-   2. 文字排版优化
------------------------------------------------ */
-
-/* 全局字体渲染优化 */
+/* -------------------------------------------------------------------------
+   2. 全局基础画布与字体渲染
+------------------------------------------------------------------------- */
 body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  background-color: var(--sky-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* 文章正文行距 */
-#article-container p {
-    line-height: 1.85;
+[data-theme='dark'] body {
+  background-color: var(--sky-canvas);
 }
 
-/* -----------------------------------------------
-   3. 文章卡片悬停效果
------------------------------------------------ */
-
-#recent-posts .recent-post-item {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* 顶部阅读进度条（由 custom.js 驱动） */
+#skyline-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 0%;
+  height: 3px;
+  background: var(--aurora-gradient);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.55);
+  pointer-events: none;
+  transition: width 0.08s linear, opacity 0.25s ease;
+  opacity: 0;
 }
 
-#recent-posts .recent-post-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+#skyline-reading-progress.is-active {
+  opacity: 1;
 }
 
-/* -----------------------------------------------
-   4. 侧边栏卡片优化
------------------------------------------------ */
-
-#aside-content .card-widget {
-    transition: box-shadow 0.3s ease;
-}
-
-#aside-content .card-widget:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
-}
-
-/* -----------------------------------------------
-   5. 导航栏优化
------------------------------------------------ */
-
-/* 导航栏毛玻璃效果（滚动后） */
-#nav.nav-fixed {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-/* -----------------------------------------------
-   6. 滚动条美化
------------------------------------------------ */
-
+/* 自定义滚动条 */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #49B1F5;
-    border-radius: 3px;
+  background: rgba(14, 165, 233, 0.55);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #3a9de0;
+  background: var(--aurora-primary);
 }
 
-/* -----------------------------------------------
-   7. 链接悬停效果
------------------------------------------------ */
-
-#article-container a:not(.btn):not(.tag) {
-    transition: color 0.2s ease, border-bottom 0.2s ease;
+/* -------------------------------------------------------------------------
+   3. 导航栏（毛玻璃 + 精致悬停动效）
+------------------------------------------------------------------------- */
+#nav {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
 }
 
-/* -----------------------------------------------
-   8. 图片优化
------------------------------------------------ */
+#page-header.nav-fixed #nav,
+#page-header.not-top-img #nav {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--sky-border);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06) !important;
+}
 
+[data-theme='dark'] #page-header.nav-fixed #nav,
+[data-theme='dark'] #page-header.not-top-img #nav {
+  background: rgba(11, 17, 32, 0.82) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+#nav .site-name {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+#nav .menus_items .menus_item {
+  padding: 0 0 0 12px;
+}
+
+#nav .menus_items .menus_item a.site-page {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#nav .menus_items .menus_item a.site-page:not(.child)::after {
+  display: none;
+}
+
+#nav .menus_items .menus_item a.site-page:hover {
+  background: rgba(14, 165, 233, 0.14);
+}
+
+#page-header:not(.nav-fixed):not(.not-top-img) #nav .menus_items .menus_item a.site-page:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------------------------
+   4. 头部横幅（真实极光图 + 精准区分首页/文章页/无头图页）
+------------------------------------------------------------------------- */
+@keyframes skyline-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 首页全屏极光头图：保留真实的 /img/home-bg.jpg，叠加电影感深海渐变遮罩 */
+#page-header.full_page::before {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 16, 32, 0.48) 0%,
+    rgba(6, 22, 42, 0.2) 48%,
+    rgba(5, 16, 32, 0.72) 100%
+  ) !important;
+}
+
+#page-header.full_page #site-title {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 2px 18px rgba(6, 18, 36, 0.55),
+    0 0 36px rgba(56, 189, 248, 0.45);
+  animation: skyline-fade-up 0.7s ease-out both;
+}
+
+#page-header.full_page #site-subtitle {
+  margin-top: 10px;
+  color: rgba(224, 242, 254, 0.96);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px rgba(6, 18, 36, 0.6);
+  animation: skyline-fade-up 0.85s ease-out 0.12s both;
+}
+
+#page-header.full_page .typed-cursor {
+  color: #34d399;
+}
+
+/* 文章页 & 独立页面头图：高可读性暗色遮罩 + 极光渐变竖条 */
+#page-header.post-bg,
+#page-header.not-home-page {
+  background-color: #07192f;
+}
+
+#page-header.post-bg::before,
+#page-header.not-home-page::before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 34, 0.52) 0%,
+    rgba(6, 17, 34, 0.36) 45%,
+    rgba(6, 17, 34, 0.8) 100%
+  ) !important;
+}
+
+#page-header.post-bg #post-info h1.post-title {
+  position: relative;
+  padding-left: 16px;
+  border-left: 4px solid #38bdf8;
+  color: #ffffff;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+  animation: skyline-fade-up 0.55s ease-out both;
+}
+
+#page-header.post-bg #post-info #post-meta {
+  padding-left: 20px;
+  color: rgba(226, 232, 240, 0.92);
+  font-size: 0.92rem;
+}
+
+#page-header.post-bg #post-info #post-meta a {
+  color: #bae6fd;
+}
+
+#page-header.post-bg #post-info #post-meta a:hover {
+  color: #34d399;
+}
+
+#page-header.not-home-page #page-site-info h1#site-title {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* 无头图页面保持完全干净的导航条 */
+#page-header.not-top-img {
+  background: transparent !important;
+}
+
+/* -------------------------------------------------------------------------
+   5. 首页文章卡片（现代立体感 + 悬停微动效）
+------------------------------------------------------------------------- */
+#recent-posts > .recent-post-items > .recent-post-item,
+#recent-posts .recent-post-item {
+  background: var(--sky-surface);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--sky-radius-card);
+  box-shadow: var(--sky-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease,
+              border-color 0.28s ease;
+}
+
+#recent-posts .recent-post-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--sky-border-hover);
+  box-shadow: var(--sky-shadow-hover) !important;
+}
+
+#recent-posts .recent-post-item .post_cover img.post-bg {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#recent-posts .recent-post-item:hover .post_cover img.post-bg {
+  transform: scale(1.05);
+}
+
+#recent-posts .recent-post-item .recent-post-info .article-title {
+  font-weight: 700;
+  line-height: 1.45;
+  transition: color 0.2s ease;
+}
+
+#recent-posts .recent-post-item .recent-post-info .article-title:hover {
+  color: var(--aurora-primary);
+}
+
+#recent-posts .recent-post-item .recent-post-info .content {
+  color: var(--font-color);
+  opacity: 0.86;
+  line-height: 1.75;
+}
+
+/* -------------------------------------------------------------------------
+   6. 主内容卡片 & 侧边栏卡片统一玻璃质感
+------------------------------------------------------------------------- */
+.layout > div:first-child:not(.recent-posts) {
+  background: var(--sky-surface);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--sky-radius-card);
+  box-shadow: var(--sky-shadow-sm);
+}
+
+#aside-content .card-widget {
+  background: var(--sky-surface);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--sky-radius-card);
+  box-shadow: var(--sky-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#aside-content .card-widget:hover {
+  border-color: var(--sky-border-hover);
+  box-shadow: var(--sky-shadow-md) !important;
+}
+
+/* 作者信息卡顶部极光装饰条 */
+#aside-content .card-info {
+  position: relative;
+}
+
+#aside-content .card-info::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--aurora-gradient);
+}
+
+#aside-content .card-info .avatar-img {
+  border: 3px solid rgba(14, 165, 233, 0.28);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.2);
+}
+
+#aside-content .card-info .author-info-name {
+  margin-top: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+#aside-content .card-info .author-info-description {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+#aside-content .card-info #card-info-btn {
+  background: var(--aurora-gradient);
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(14, 165, 233, 0.36);
+  filter: brightness(1.05);
+}
+
+/* 公告卡片图标颜色优化（替换刺眼纯红） */
+#aside-content .card-announcement .item-headline i {
+  color: var(--aurora-primary) !important;
+}
+
+/* 侧边栏目录高亮胶囊 */
+#aside-content #card-toc .toc-content .toc-link {
+  border-radius: 8px;
+  padding: 4px 10px;
+  line-height: 1.55;
+}
+
+#aside-content #card-toc .toc-content .toc-link.active {
+  background: var(--aurora-gradient);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25);
+}
+
+/* 侧边栏标签云胶囊化 */
+#aside-content .card-tag-cloud a {
+  margin: 3px 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--aurora-gradient-soft);
+  font-size: 0.86rem !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  background: var(--aurora-primary);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+/* -------------------------------------------------------------------------
+   7. 文章正文排版、标题、引用、表格与视频容器
+------------------------------------------------------------------------- */
+#article-container {
+  font-size: 1rem;
+  line-height: 1.88;
+}
+
+#article-container p {
+  line-height: 1.88;
+  margin-bottom: 1.1em;
+}
+
+#article-container h2 {
+  margin-top: 2.1em;
+  margin-bottom: 0.85em;
+  padding-bottom: 0.38em;
+  border-bottom: 1px solid var(--sky-border);
+  font-weight: 700;
+}
+
+#article-container h3 {
+  margin-top: 1.65em;
+  margin-bottom: 0.65em;
+  font-weight: 700;
+}
+
+#article-container a:not(.btn-beautify):not(.headerlink):not(.fancybox) {
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(14, 165, 233, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#article-container a:not(.btn-beautify):not(.headerlink):not(.fancybox):hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--aurora-primary);
+  text-decoration: none;
+}
+
+/* 行内代码 */
+#article-container code:not([class]) {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+/* 引用块 */
+#article-container blockquote {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 4px solid var(--aurora-primary);
+  border-radius: 0 12px 12px 0;
+  background: var(--aurora-gradient-soft);
+}
+
+[data-theme='dark'] #article-container blockquote {
+  background: rgba(14, 165, 233, 0.1);
+}
+
+/* 表格美化 */
+#article-container .table-wrap {
+  margin: 1.4em 0;
+  border-radius: 12px;
+  border: 1px solid var(--sky-border);
+  overflow-x: auto;
+  box-shadow: var(--sky-shadow-sm);
+}
+
+#article-container table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+#article-container table thead th {
+  background: var(--sky-table-head);
+  color: var(--text-highlight-color);
+  font-weight: 700;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 2px solid rgba(14, 165, 233, 0.25);
+  white-space: nowrap;
+}
+
+#article-container table tbody td {
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid var(--sky-border);
+  vertical-align: middle;
+}
+
+#article-container table tbody tr:nth-child(even) {
+  background: var(--sky-table-stripe);
+}
+
+#article-container table tbody tr:hover {
+  background: var(--sky-table-hover);
+}
+
+#article-container table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 图片美化 */
 #article-container img {
-    border-radius: 8px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: var(--sky-radius-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 #article-container img:hover {
-    transform: scale(1.01);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--sky-shadow-md);
 }
 
-/* -----------------------------------------------
-   9. 引用块样式
------------------------------------------------ */
-
-#article-container blockquote {
-    border-radius: 0 8px 8px 0;
+/* 统一响应式 16:9 视频容器（兼容已有文章类名） */
+.video-container,
+.passwall2-video-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin: 1.2em 0 1.6em;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--sky-border);
+  box-shadow: var(--sky-shadow-md);
+  background: #061325;
 }
 
-/* -----------------------------------------------
-   10. 标签页 / 分类页优化
------------------------------------------------ */
-
-#tag-cloud-list a:hover,
-#category-list a:hover {
-    transition: all 0.2s ease;
+.video-container iframe,
+.passwall2-video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  border: 0;
 }
 
-/* -----------------------------------------------
-   11. 文章横幅 & 主页横幅 — 赛博朋克（明亮版）
------------------------------------------------ */
-
-/* 关键帧：RGB 扫描线 */
-@keyframes cyber-scan {
-    0%   { top: -4px; opacity: 1; }
-    100% { top: 100%; opacity: 0.2; }
+/* Butterfly 内置按钮标签美化 */
+#article-container .btn-beautify {
+  border-radius: 10px !important;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease !important;
 }
 
-/* 关键帧：标题入场 */
-@keyframes cyber-in {
-    0%   { opacity: 0; transform: translateX(-20px) skewX(-4deg); }
-    60%  { opacity: 1; transform: translateX(3px) skewX(0.5deg); }
-    100% { opacity: 1; transform: translateX(0) skewX(0deg); }
+#article-container .btn-beautify:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(14, 165, 233, 0.28);
+  filter: brightness(1.06);
 }
 
-/* 关键帧：霓虹竖条流光 */
-@keyframes cyber-neon-flow {
-    0%   { background-position: 0% 0%; }
-    100% { background-position: 0% 200%; }
+/* -------------------------------------------------------------------------
+   8. 代码块样式（修复原 copy-notice 错位 bug，精致 macOS 终端窗）
+------------------------------------------------------------------------- */
+#article-container figure.highlight {
+  border-radius: 12px !important;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14) !important;
+  overflow: hidden;
 }
 
-/* 关键帧：左下角光晕脉冲 */
-@keyframes cyber-pulse {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50%       { opacity: 0.8;  transform: scale(1.08); }
+#article-container figure.highlight > .highlight-tools {
+  background: var(--sky-code-header) !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* ── 通用背景（文章页 + 主页共用） ── */
-#page-header.post-bg,
-#page-header:not(.post-bg) {
-    background:
-        /* 左下角洋红光晕 */
-        radial-gradient(ellipse 70% 60% at 10% 90%,  rgba(255, 60, 180, 0.45) 0%, transparent 65%),
-        /* 右上角青蓝光晕 */
-        radial-gradient(ellipse 60% 55% at 90% 10%,  rgba(0, 200, 255, 0.40) 0%, transparent 65%),
-        /* 中央偏右紫色晕 */
-        radial-gradient(ellipse 50% 50% at 65% 55%,  rgba(120, 0, 220, 0.30) 0%, transparent 60%),
-        /* 底色：深蓝紫，比原来亮很多 */
-        linear-gradient(155deg, #1a0538 0%, #0e1a40 45%, #1a0538 100%)
-        !important;
-    position: relative;
-    overflow: hidden;
+#article-container figure.highlight .code-lang {
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  font-size: 12px;
 }
 
-/* ── 网格底纹（更明显） ── */
-#page-header.post-bg::before,
-#page-header:not(.post-bg)::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255, 100, 220, 0.12) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 200, 255, 0.12) 1px, transparent 1px);
-    background-size: 40px 40px;
-    pointer-events: none;
-    z-index: 0;
+#article-container figure.highlight .highlight-tools .copy-button {
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 8px;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-/* ── RGB 扫描线 ── */
-#page-header.post-bg::after,
-#page-header:not(.post-bg)::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -4px;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 80, 200, 0.9) 25%,
-        rgba(80, 220, 255, 1.0) 50%,
-        rgba(255, 80, 200, 0.9) 75%,
-        transparent 100%
-    );
-    filter: blur(2px);
-    animation: cyber-scan 3.5s linear infinite;
-    pointer-events: none;
-    z-index: 3;
+#article-container figure.highlight .highlight-tools .copy-button:hover {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
 }
 
-/* ── 文章页：信息区 ── */
-#page-header.post-bg #post-info {
-    position: absolute;
-    z-index: 2;
+/* 复制成功提示气泡（仅在触发显示时优雅呈现） */
+.copy-notice {
+  background: #0ea5e9 !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.35);
 }
 
-/* 标题左侧霓虹竖条 */
-#page-header.post-bg #post-info h1.post-title {
-    border-left: 4px solid #ff50c8;
-    padding-left: 14px;
-    color: #ffffff !important;
-    font-size: 1.8rem !important;
-    font-weight: 800 !important;
-    letter-spacing: 1.5px;
-    text-shadow:
-        0  0  8px  rgba(255, 255, 255, 1.0),
-        0  0  20px rgba(80, 220, 255, 0.9),
-        0  0  40px rgba(255, 80, 200, 0.6) !important;
+/* -------------------------------------------------------------------------
+   9. 版权卡片、标签、分页与底部深海极光页脚
+------------------------------------------------------------------------- */
+#post .post-copyright {
+  border-radius: 12px;
+  border: 1px solid var(--sky-border);
+  background: var(--aurora-gradient-soft);
+  padding: 14px 18px;
 }
 
-/* ── 文章元信息（使用模板真实类名）── */
-#page-header.post-bg #post-info #post-meta,
-#page-header.post-bg #post-info #post-meta *,
-#page-header.post-bg #post-info #post-meta i {
-    color: rgba(160, 230, 255, 0.95) !important;
-    font-size: 13px;
-    letter-spacing: 0.5px;
+#post .tag_share .post-meta__tags {
+  border-radius: 999px;
+  padding: 2px 14px;
+  font-weight: 500;
 }
 
-/* ── 遮罩层（更轻，不压暗背景） ── */
-#page-header.post-bg .header-mask,
-#page-header:not(.post-bg) .header-mask {
-    background: linear-gradient(
-        to bottom,
-        rgba(15, 5, 40, 0.35) 0%,
-        transparent 45%,
-        rgba(15, 5, 40, 0.5)  100%
-    ) !important;
+#pagination .page-number,
+#pagination .extend {
+  border-radius: 10px;
 }
 
-/* ── 主页：博客标题 ── */
-#page-header:not(.post-bg) #site-name a,
-#page-header:not(.post-bg) .site-title {
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    text-shadow:
-        0  0  10px rgba(255, 255, 255, 1.0),
-        0  0  24px rgba(80, 220, 255, 0.9),
-        0  0  48px rgba(255, 80, 200, 0.6) !important;
+#pagination .page-number.current {
+  background: var(--aurora-gradient);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.32);
 }
 
-/* ── 主页：副标题打字机 ── */
-#page-header:not(.post-bg) #site-subtitle,
-#page-header:not(.post-bg) .site-subtitle,
-#page-header:not(.post-bg) .typed-cursor {
-    color: rgba(140, 230, 255, 1.0) !important;
-    text-shadow: 0 0 12px rgba(80, 220, 255, 0.8), 0 0 24px rgba(255, 80, 200, 0.4) !important;
-    letter-spacing: 1px;
+/* 页脚与首页极光首尾呼应 */
+#footer {
+  background: linear-gradient(135deg, #061325 0%, #0b223f 55%, #073142 100%) !important;
 }
 
-/* 暗色模式保持一致 */
-[data-theme='dark'] #page-header.post-bg,
-[data-theme='dark'] #page-header:not(.post-bg) {
-    background:
-        radial-gradient(ellipse 70% 60% at 10% 90%,  rgba(200, 40, 150, 0.35) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 55% at 90% 10%,  rgba(0, 160, 220, 0.30) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 50% at 65% 55%,  rgba(90, 0, 180, 0.25) 0%, transparent 60%),
-        linear-gradient(155deg, #100328 0%, #080f28 45%, #100328 100%)
-        !important;
+#footer-wrap {
+  color: rgba(226, 232, 240, 0.88);
+}
+
+#footer-wrap a {
+  color: #bae6fd;
+  transition: color 0.2s ease;
+}
+
+#footer-wrap a:hover {
+  color: #34d399;
+  text-decoration: none;
+}
+
+/* 右下角悬浮按钮圆润化 */
+#rightside > div > button,
+#rightside > div > a {
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+/* -------------------------------------------------------------------------
+   10. 响应式与无障碍动效降级
+------------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  #page-header.post-bg #post-info h1.post-title {
+    font-size: 1.55rem;
+    padding-left: 12px;
+  }
+
+  #page-header.post-bg #post-info #post-meta {
+    padding-left: 16px;
+  }
+
+  .layout > div:first-child:not(.recent-posts) {
+    border-radius: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
