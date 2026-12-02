@@ -38,3 +38,23 @@
   #page-header.full_page.home-orbit::after, #page-header.home-orbit #site-title,
   #page-header.home-orbit #site-subtitle, #page-header.home-orbit .scroll-down-effects { animation: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-orbit .home-meteor {
+    position: absolute;
+    top: 18%;
+    right: 16%;
+    width: clamp(42px, 6vw, 92px);
+    height: 1px;
+    background: linear-gradient(to right, #e4fcff, #92d2db88 18%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: left center;
+    animation: home-meteor-pass 16s linear 2s infinite;
+  }
+  @keyframes home-meteor-pass {
+    0% { opacity: 0; transform: rotate(-22deg) translateX(0); }
+    1.5% { opacity: .75; }
+    7%, 100% { opacity: 0; transform: rotate(-22deg) translateX(clamp(-340px, -25vw, -115px)); }
+  }
+}
