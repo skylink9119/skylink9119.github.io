@@ -35,6 +35,6 @@
   #page-header.full_page.home-orbit::after { left: 54%; top: 33%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  #page-header.home-orbit::after, #page-header.home-orbit #site-title,
+  #page-header.full_page.home-orbit::after, #page-header.home-orbit #site-title,
   #page-header.home-orbit #site-subtitle, #page-header.home-orbit .scroll-down-effects { animation: none; }
 }
