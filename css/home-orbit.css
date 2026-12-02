@@ -58,3 +58,22 @@
     7%, 100% { opacity: 0; transform: rotate(-22deg) translateX(clamp(-340px, -25vw, -115px)); }
   }
 }
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    #page-header.home-orbit #site-title .wordmark {
+      display: inline-block;
+      background-image: linear-gradient(105deg, #edf4f5 40%, #8ed9df 48%, #fff 51%, #b5e4e7 54%, #edf4f5 61%);
+      background-size: 300% 100%;
+      background-position: 100% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: wordmark-sheen 8s ease-in-out 1s infinite;
+    }
+  }
+}
+@keyframes wordmark-sheen {
+  from { background-position: 100% 50%; }
+  35%, to { background-position: 0% 50%; }
+}
