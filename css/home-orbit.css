@@ -1,0 +1,40 @@
+/* A quiet instrument dial extending beyond the edge of the home hero. */
+#page-header.full_page.home-orbit {
+  background: radial-gradient(ellipse at 90% 70%, #173037, transparent 64%), #0d141b !important;
+}
+#page-header.full_page.home-orbit::before {
+  background: radial-gradient(circle, #adc8cf38 1px, transparent 1.3px) 0 0 / 32px 32px !important;
+  mask-image: linear-gradient(115deg, #0009, transparent 48%, #0007);
+}
+#page-header.full_page.home-orbit::after {
+  --orbit-size: max(85vw, 84vh);
+  inset: auto;
+  left: 70%;
+  top: 19%;
+  width: var(--orbit-size);
+  height: var(--orbit-size);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg 208deg, #a8e7e8a6 232deg, transparent 258deg), #92b4bb3b;
+  mask-image: radial-gradient(closest-side, transparent 0 62%, black calc(62% + 1px), transparent calc(62% + 2px) 73%, black calc(73% + 1px), transparent calc(73% + 2px) 89%, black calc(89% + 1px), transparent calc(89% + 2px));
+  filter: none;
+  z-index: 0;
+  animation: home-orbit-turn 48s linear infinite;
+}
+@keyframes home-orbit-turn { to { transform: rotate(1turn); } }
+#page-header.home-orbit #site-title {
+  font-size: clamp(2.65rem, 5vw, 5rem);
+  letter-spacing: .10em;
+  text-shadow: none;
+}
+#page-header.home-orbit #site-subtitle {
+  font-size: clamp(.94rem, 1.3vw, 1.1rem);
+  color: #b8cbd0 !important;
+  text-shadow: none !important;
+}
+@media (max-width: 768px) {
+  #page-header.full_page.home-orbit::after { left: 54%; top: 33%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-header.home-orbit::after, #page-header.home-orbit #site-title,
+  #page-header.home-orbit #site-subtitle, #page-header.home-orbit .scroll-down-effects { animation: none; }
+}
