@@ -691,3 +691,21 @@ html[data-theme='dark'] #rightside #darkmode i::before {
         linear-gradient(155deg, #100328 0%, #080f28 45%, #100328 100%)
         !important;
 }
+
+/* Keep the desktop links available as their combined width changes. */
+#nav { opacity: 1; }
+@media (min-width: 769px) {
+    #nav { min-height: 60px; height: auto; padding: 6px clamp(12px, 2vw, 36px); }
+    #nav #blog-info { flex: 0 0 auto; margin-right: 1rem; }
+    #nav #menus { flex: 1; display: flex; align-items: center; justify-content: flex-end; min-width: 0; }
+    #nav #menus .menus_items { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px clamp(4px, .65vw, 14px); }
+    #nav #menus .menus_item { padding: 0; }
+    #nav #menus .menus_item a.site-page { display: inline-block; padding: 3px 2px; white-space: nowrap; }
+    #nav #search-button { flex: none; padding: 0 .65rem 0 0; }
+    #nav.hide-menu #search-button span:not(.site-page) { display: inline; }
+    #nav #toggle-menu, #nav.hide-menu #toggle-menu { display: none !important; }
+}
+@media (max-width: 768px) {
+    #nav #menus .menus_items { display: none; }
+    #nav #toggle-menu { display: inline-block; }
+}
