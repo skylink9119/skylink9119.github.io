@@ -1,0 +1,95 @@
+/* Shared by full loads and PJAX navigation. */
+#body-wrap:has(#page-header:not(.home-orbit)) {
+  --sky-edge: #759ab83b;
+  --sky-accent: #006d89;
+  --sky-tint: #edf7fb;
+  background: linear-gradient(180deg,#e7f1f8, #f4f7fb 660px);
+}
+[data-theme=dark] #body-wrap:has(#page-header:not(.home-orbit)) {
+  --sky-accent: #88edff;
+  --sky-tint: #142b3d;
+  --card-bg: #101e2c;
+  background: #08121e;
+}
+#body-wrap #page-header:not(.home-orbit) {
+  background: radial-gradient(ellipse at 78% 54%, #12405a, transparent 55%), #071524 !important;
+  isolation:isolate;
+}
+#body-wrap #page-header:not(.home-orbit)::before {
+  background: url('/img/sky-circuit.svg') right center / auto 100% no-repeat !important;
+  mask-image:linear-gradient(90deg,transparent 35%,black 70%);
+  pointer-events:none;
+}
+#body-wrap #page-header:not(.home-orbit)::after {content:none}
+#body-wrap #page-header:is(.not-home-page,.post-bg) {
+  height:auto; min-height:322px; display:flex; align-items:center;
+  padding:106px max(5vw, (100vw - 1230px)/2) 54px;
+}
+#page-header:not(.home-orbit) #nav {border-bottom:1px solid #a9d7ff24}
+#page-header:not(.home-orbit) #nav .site-name::before {
+  content:'';display:inline-block;width:20px;height:17px;margin-right:10px;transform:skew(-22deg);
+  background:linear-gradient(90deg,#a4efff 25%,transparent 25% 38%,#72c7ed 38% 63%,transparent 63% 76%,#4c91ca 76%);
+}
+#body-wrap #page-header :is(#page-site-info,#post-info) {
+  position:relative; inset:auto; transform:none; width:63%; margin:0; padding:0; text-align:left; z-index:1;
+}
+#body-wrap #page-header #page-site-info #site-title,
+#body-wrap #page-header.post-bg #post-info h1.post-title {
+  color:#f5fbff!important; font-weight:700!important; border:0; padding:0;
+  text-align:left; line-height:1.36; letter-spacing:.01em; text-shadow:none!important;
+  font-size:clamp(1.75rem,2.75vw,2.8rem)!important;
+}
+#page-header.post-bg #post-info #post-meta {text-align:left}
+#page-header:not(.home-orbit) + #content-inner {
+  --sky-line:1px solid var(--sky-edge);
+  padding-top:34px;
+}
+#page-header:not(.home-orbit) + #content-inner :is(#post,#page,#archive,#tag,#category,.card-widget) {
+  border:var(--sky-line)!important; border-radius:16px!important;
+  background:var(--card-bg)!important;box-shadow:0 8px 32px #0a2c4808!important;
+}
+#page-header:not(.home-orbit) + #content-inner .card-widget::before,
+#page-header:not(.home-orbit) + #content-inner .card-widget::after {content:none}
+#content-inner #article-container h2 {border-left:3px solid #26b7d0;padding-left:14px;line-height:1.45}
+#content-inner #article-container blockquote,
+#content-inner .script-latest-update, #content-inner .sb-guide-intro {
+  background:var(--sky-tint); border-left:3px solid #35bcd0; padding:16px 20px; border-radius:0 10px 10px 0;
+}
+#content-inner #article-container :is(.download-card,.vps-card) {
+  background:linear-gradient(130deg,var(--sky-tint),var(--card-bg) 68%);
+  border:var(--sky-line);border-radius:14px;box-shadow:none;
+}
+#content-inner #article-container :is(.download-card-icon,.download-button.primary,.sb-copy-action,.vps-cta),
+#page-header:not(.home-orbit) + #content-inner #card-info-btn {
+  background:#086581!important;border-color:#086581!important;color:white!important;border-radius:9px;
+}
+#content-inner #article-container :is(.download-button.secondary,.sb-tutorial-link) {
+  color:var(--sky-accent)!important;background:var(--sky-tint)!important;border:var(--sky-line);
+}
+#content-inner #article-container :is(.vps-cta,.download-button,.sb-install-action):hover {filter:brightness(1.14)}
+#content-inner #article-container :is(figure.highlight,pre:has(#sing-box-command)) {
+  background:#0a1a2a!important; border:1px solid #255068; border-radius:12px;
+}
+#content-inner #article-container figure.highlight .highlight-tools {background:#112c40!important}
+#content-inner #article-container table:not(figure table) th {background:#10344a;color:#ebfbff;border-color:#285269}
+#content-inner #article-container table:not(figure table) td {border-color:var(--sky-edge)}
+#content-inner .article-sort-item::before {border-color:#2199b5}
+#content-inner .article-sort {border-color:var(--sky-edge)}
+#content-inner .article-sort-item-title {font-weight:600}
+#content-inner .tag-cloud-list a {display:inline-block;padding:5px 14px;margin:5px;border-radius:8px;background:var(--sky-tint);color:var(--sky-accent)!important}
+@media(max-width:768px) {
+  #body-wrap #page-header:is(.not-home-page,.post-bg){min-height:244px;padding:95px 22px 38px}
+  #body-wrap #page-header:not(.home-orbit)::before {background-position:62% center!important;opacity:.38;mask-image:linear-gradient(90deg,transparent,#000)}
+  #body-wrap #page-header :is(#page-site-info,#post-info){width:100%}
+  #body-wrap #page-header.post-bg #post-info h1.post-title {font-size:1.55rem!important}
+  #page-header:not(.home-orbit) + #content-inner {padding-top:18px}
+}
+#page-header:not(.home-orbit) #nav {left:0}
+#page-header:not(.home-orbit) + #content-inner #article-container > h2:first-of-type:first-child,
+#page-header:not(.home-orbit) + #content-inner #article-container > style:first-child + h2 {margin-top:0}
+#page-header:not(.home-orbit) + #content-inner > :first-child {min-width:0;max-width:100%}
+#content-inner #article-container .table-wrap {max-width:100%;overflow-x:auto}
+@media(max-width:768px) {
+  #content-inner #article-container > table {display:block;max-width:100%;overflow-x:auto}
+  #content-inner #article-container {overflow-wrap:anywhere}
+}

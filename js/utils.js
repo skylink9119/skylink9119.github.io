@@ -200,6 +200,7 @@
       const service = GLOBAL_CONFIG.lightbox
 
       if (service === 'medium_zoom') {
+        if (typeof mediumZoom !== 'function') return
         mediumZoom(ele, { background: 'var(--zoom-bg)' })
         return
       }

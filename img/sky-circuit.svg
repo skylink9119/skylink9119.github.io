@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#8ddfff" opacity=".36"/>
+    </pattern>
+    <radialGradient id="glow"><stop stop-color="#58faff" stop-opacity=".42"/><stop offset="1" stop-color="#1674aa" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wire" x2="0" y2="1"><stop stop-color="#afffff"/><stop offset="1" stop-color="#2379b1"/></linearGradient>
+    <g id="chip">
+      <path d="M0-66 111 0 0 66-111 0Z" fill="#0c3048" fill-opacity=".72" stroke="url(#wire)" stroke-width="1.5"/>
+      <path d="M-111 0v8L0 74l111-66V0L0 66Z" fill="#175476" stroke="#7cdfff" stroke-opacity=".6"/>
+      <path d="m-86 0 86-51L86 0 0 51Z" stroke="#7cdfff" stroke-opacity=".62" stroke-dasharray="3 5"/>
+    </g>
+    <g id="lines" stroke="#60c9f7" stroke-width="1.2">
+      <path d="M0 0h120l62 62h145l49 49h64M0 20h112l62 62h140l49 49h77M0 40h102l62 62h138l49 49h89M0 190h163l49-49h67l30 30h131M0 225h161l64-64h41l30 30h144M0 248h171l42-42h65l42 42h148"/>
+      <g fill="#aafaff"><circle cx="182" cy="62" r="3"/><circle cx="302" cy="102" r="3"/><circle cx="163" cy="190" r="3"/><circle cx="278" cy="206" r="3"/></g>
+    </g>
+  </defs>
+  <rect width="720" height="320" fill="url(#grid)"/>
+  <ellipse cx="444" cy="166" rx="272" ry="164" fill="url(#glow)"/>
+  <g opacity=".44"><use href="#lines" y="42"/><use href="#lines" transform="translate(888 280) rotate(180)"/></g>
+  <g transform="translate(444 159)">
+    <use href="#chip" y="46"/><use href="#chip" y="4"/><use href="#chip" y="-38"/>
+    <g transform="translate(0 -38) skewX(-18)" fill="#b4f7ff"><path d="M-33-13h15v26h-15zM-8-13H7v26H-8zM17-13h15v26H17z"/></g>
+  </g>
+  <g stroke="#acffff" stroke-width="2" stroke-dasharray="30 510">
+    <path d="M0 62h112l62 62h140l49 49h35M720 178h-134l-49-49h-12"/>
+  </g>
+  <style>@media(prefers-reduced-motion:no-preference){g[stroke-dasharray]{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-540}}}</style>
+</svg>
