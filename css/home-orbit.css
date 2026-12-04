@@ -1,44 +1,3 @@
-/* A quiet instrument dial extending beyond the edge of the home hero. */
-#page-header.full_page.home-orbit {
-  background: radial-gradient(ellipse at 90% 70%, #173037, transparent 64%), #0d141b !important;
-}
-#page-header.full_page.home-orbit::before {
-  background: radial-gradient(circle, #adc8cf38 1px, transparent 1.3px) 0 0 / 32px 32px !important;
-  mask-image: linear-gradient(115deg, #0009, transparent 48%, #0007);
-}
-#page-header.full_page.home-orbit::after {
-  --orbit-size: max(85vw, 84vh);
-  inset: auto;
-  left: 70%;
-  top: 19%;
-  width: var(--orbit-size);
-  height: var(--orbit-size);
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg 208deg, #a8e7e8a6 232deg, transparent 258deg), #92b4bb3b;
-  mask-image: radial-gradient(closest-side, transparent 0 62%, black calc(62% + 1px), transparent calc(62% + 2px) 73%, black calc(73% + 1px), transparent calc(73% + 2px) 89%, black calc(89% + 1px), transparent calc(89% + 2px));
-  filter: none;
-  z-index: 0;
-  animation: home-orbit-turn 48s linear infinite;
-}
-@keyframes home-orbit-turn { to { transform: rotate(1turn); } }
-#page-header.home-orbit #site-title {
-  font-size: clamp(2.65rem, 5vw, 5rem);
-  letter-spacing: .10em;
-  text-shadow: none;
-}
-#page-header.home-orbit #site-subtitle {
-  font-size: clamp(.94rem, 1.3vw, 1.1rem);
-  color: #b8cbd0 !important;
-  text-shadow: none !important;
-}
-@media (max-width: 768px) {
-  #page-header.full_page.home-orbit::after { left: 54%; top: 33%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #page-header.full_page.home-orbit::after, #page-header.home-orbit #site-title,
-  #page-header.home-orbit #site-subtitle, #page-header.home-orbit .scroll-down-effects { animation: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .home-orbit .home-meteor {
     position: absolute;
@@ -76,4 +35,91 @@
 @keyframes wordmark-sheen {
   from { background-position: 100% 50%; }
   35%, to { background-position: 0% 50%; }
+}
+#page-header.full_page.home-orbit {
+  height: clamp(590px, 76svh, 860px);
+  background: radial-gradient(ellipse 48% 85% at 74% 53%, #103951, transparent 78%), linear-gradient(117deg,#080f1c,#071525 70%,#081221) !important;
+}
+#page-header.full_page.home-orbit::before {
+  background: radial-gradient(#a9d9ff38 .75px, transparent 1px) 0 0 / 26px 26px !important;
+  mask-image: linear-gradient(100deg, transparent 3%, #0005 40%, #000);
+}
+#page-header.full_page.home-orbit::after { content: none; }
+.home-orbit .sky-globe {
+  position: absolute;
+  width: min(54vw, 78vh, 850px);
+  left: 74%;
+  top: 54%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+}
+#page-header.home-orbit #site-info {
+  top: 53%;
+  left: max(7vw, (100vw - 1420px)/2);
+  transform: translateY(-50%);
+  width: max-content;
+  text-align: left;
+  padding: 0;
+}
+#page-header.home-orbit #site-title {
+  font: 750 clamp(64px,8.25vw,142px)/1.05 Arial,sans-serif;
+  letter-spacing: -.045em;
+  text-shadow: none;
+}
+#page-header.home-orbit #site-subtitle {
+  font-size: clamp(16px,1.35vw,22px);
+  margin: 20px 0 0;
+  color: #b3c5d6 !important;
+  text-shadow: none !important;
+  letter-spacing: .06em;
+}
+.home-orbit .sky-actions {display:flex; gap:14px; margin-top:38px}
+.home-orbit .sky-actions a {
+  display:inline-flex; align-items:center; gap:22px; padding:12px 22px;
+  font-size:15px; line-height:1.5; font-weight:600; border-radius:9px;
+  border:1px solid #b2d6f244; color:#e8f4ff; background:#ffffff08;
+  transition:transform .2s, background .2s;
+}
+.home-orbit .sky-actions a:first-child {background:#a6edfa; color:#061c2b}
+.home-orbit .sky-actions a:hover {transform:translateY(-3px);background:#d2f8ff;color:#061c2b}
+.home-orbit #nav {border-bottom:1px solid #c7eaff1c}
+.home-orbit #nav .site-name {letter-spacing:.065em}
+.home-orbit #nav .site-name::before {
+  content:''; display:inline-block; width:20px; height:17px; margin-right:10px;
+  background:linear-gradient(90deg,#a4efff 25%,transparent 25% 38%,#72c7ed 38% 63%,transparent 63% 76%,#4c91ca 76%);
+  transform:skew(-22deg);
+}
+#body-wrap:has(.home-orbit) {background:#f4f7fa}
+[data-theme=dark] #body-wrap:has(.home-orbit) {background:#0b1421}
+.home-orbit + #content-inner.layout {max-width:1440px; width:90%; padding-top:52px}
+.sky-heading {display:flex; justify-content:space-between; align-items:center; margin-bottom:22px}
+.sky-heading h2 {font-size:clamp(22px,2vw,30px); margin:0; line-height:1.35; letter-spacing:.02em}
+.sky-heading a {color:var(--font-color); font-size:14px}
+.home-orbit + #content-inner :is(.recent-post-item,.card-widget) {
+  background:var(--card-bg) !important; border:1px solid #8396ab26 !important;
+  border-radius:15px !important; box-shadow:0 6px 24px #12283b06 !important;
+}
+.home-orbit + #content-inner :is(.recent-post-item,.card-widget)::before,
+.home-orbit + #content-inner :is(.recent-post-item,.card-widget)::after {content:none}
+.home-orbit + #content-inner .recent-post-info .article-title {font-weight:650;line-height:1.45}
+.home-orbit + #content-inner #aside-content {margin-top:60px}
+@media(max-width:768px){
+  #page-header.full_page.home-orbit {height:clamp(650px,90svh,840px)}
+  #page-header.home-orbit #site-info {top:15%;left:0;transform:none;width:100%;text-align:center}
+  #page-header.home-orbit #site-title {font-size:clamp(48px,13vw,76px)}
+  #page-header.home-orbit #site-subtitle {font-size:14px; margin-top:12px;letter-spacing:.02em}
+  .home-orbit .sky-actions {justify-content:center;margin-top:21px;gap:12px}
+  .home-orbit .sky-actions a {padding:10px 16px;gap:14px;font-size:14px}
+  .home-orbit .sky-globe {top:auto;bottom:3%;width:min(104vw,45svh,390px);transform:translateX(-50%);left:50%}
+  .home-orbit + #content-inner.layout {width:100%;padding-top:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  #page-header.home-orbit :is(#site-title,#site-subtitle,.scroll-down-effects) {animation:none}
+}
+#page-header.home-orbit #site-title .wordmark {letter-spacing: .005em}
+@media(min-width:769px) {
+  #page-header.home-orbit #site-subtitle {text-align:left}
+}
+@media(max-width:768px) {
+  .home-orbit .sky-globe {bottom:6%;width:min(108vw,49svh,440px)}
 }
