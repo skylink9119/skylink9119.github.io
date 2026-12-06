@@ -467,6 +467,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button,
 #rightside > div > a,
 .container .btn-beautify,
+.container .gallery-container button,
 .hide-inline > .hide-button,
 .hide-block > .hide-button,
 .read-mode .exit-readmode {
@@ -490,6 +491,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button:hover,
 #rightside > div > a:hover,
 .container .btn-beautify:hover,
+.container .gallery-container button:hover,
 .hide-inline > .hide-button:hover,
 .hide-block > .hide-button:hover,
 .read-mode .exit-readmode:hover {
@@ -509,6 +511,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button:active,
 #rightside > div > a:active,
 .container .btn-beautify:active,
+.container .gallery-container button:active,
 .hide-inline > .hide-button:active,
 .hide-block > .hide-button:active,
 .read-mode .exit-readmode:active {
@@ -530,6 +533,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button i,
 #rightside > div > a i,
 .container .btn-beautify i,
+.container .gallery-container button i,
 .hide-inline > .hide-button i,
 .hide-block > .hide-button i,
 .read-mode .exit-readmode i {
@@ -548,6 +552,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button:hover i,
 #rightside > div > a:hover i,
 .container .btn-beautify:hover i,
+.container .gallery-container button:hover i,
 .hide-inline > .hide-button:hover i,
 .hide-block > .hide-button:hover i,
 .read-mode .exit-readmode:hover i {
@@ -564,6 +569,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button i + span,
 #rightside > div > a i + span,
 .container .btn-beautify i + span,
+.container .gallery-container button i + span,
 .hide-inline > .hide-button i + span,
 .hide-block > .hide-button i + span,
 .read-mode .exit-readmode i + span {
@@ -582,6 +588,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button:hover i + span,
 #rightside > div > a:hover i + span,
 .container .btn-beautify:hover i + span,
+.container .gallery-container button:hover i + span,
 .hide-inline > .hide-button:hover i + span,
 .hide-block > .hide-button:hover i + span,
 .read-mode .exit-readmode:hover i + span {
@@ -594,6 +601,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button::before,
 #rightside > div > a::before,
 .container .btn-beautify::before,
+.container .gallery-container button::before,
 .hide-inline > .hide-button::before,
 .hide-block > .hide-button::before,
 .read-mode .exit-readmode::before {
@@ -622,6 +630,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button:hover::before,
 #rightside > div > a:hover::before,
 .container .btn-beautify:hover::before,
+.container .gallery-container button:hover::before,
 .hide-inline > .hide-button:hover::before,
 .hide-block > .hide-button:hover::before,
 .read-mode .exit-readmode:hover::before {
@@ -634,6 +643,7 @@ canvas:not(#ribbon-canvas),
 #rightside > div > button > *,
 #rightside > div > a > *,
 .container .btn-beautify > *,
+.container .gallery-container button > *,
 .hide-inline > .hide-button > *,
 .hide-block > .hide-button > *,
 .read-mode .exit-readmode > * {
@@ -6408,33 +6418,53 @@ figure.highlight pre .javascript .function {
 .container .gallery-container .gallery-data {
   display: none;
 }
+.container .gallery-container .gallery-error {
+  padding: 20px 0;
+  color: var(--font-color);
+  font-size: 0.9em;
+  opacity: 0.6;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=60)";
+  filter: alpha(opacity=60);
+}
 .container .gallery-container button {
-  margin-top: 25px;
-  padding: 8px 14px;
+  display: -webkit-inline-box;
+  display: -moz-inline-box;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-box;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -o-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 24px auto 0;
+  min-width: 160px;
+  padding: 10px 26px;
   background: var(--btn-bg);
   color: var(--btn-color);
-  font-weight: bold;
-  font-size: 1.1em;
-  -webkit-transition: all 0.3s;
-  -moz-transition: all 0.3s;
-  -o-transition: all 0.3s;
-  -ms-transition: all 0.3s;
-  transition: all 0.3s;
-  border-radius: 5px;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 8px;
 }
 .container .gallery-container button:hover {
   background: var(--btn-hover-color);
 }
-.container .gallery-container button:hover i {
-  margin-left: 8px;
+.container .gallery-container button:focus-visible {
+  outline: 2px solid var(--btn-hover-color);
+  outline-offset: 2px;
 }
 .container .gallery-container button i {
-  margin-left: 4px;
-  -webkit-transition: all 0.3s;
-  -moz-transition: all 0.3s;
-  -o-transition: all 0.3s;
-  -ms-transition: all 0.3s;
-  transition: all 0.3s;
+  font-size: 0.9em;
 }
 .container .loading-container {
   display: inline-block;
