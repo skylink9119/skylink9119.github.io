@@ -251,7 +251,17 @@ module.exports = {
   busuanzi: {
     site_uv: true,
     site_pv: true,
-    page_pv: true
+    page_pv: true,
+    element_id: {
+      site_uv: null,
+      site_pv: null,
+      page_pv: null
+    },
+    element_class: {
+      site_uv: null,
+      site_pv: null,
+      page_pv: null
+    }
   },
   math: {
     use: null,
@@ -284,7 +294,7 @@ module.exports = {
     docsearch: {
       appId: null,
       apiKey: null,
-      indexName: null,
+      indices: null,
       option: null
     }
   },
@@ -378,6 +388,7 @@ module.exports = {
     server: null,
     site: null,
     visitor: false,
+    vote: false,
     option: null
   },
   chat: {
@@ -393,6 +404,9 @@ module.exports = {
   },
   crisp: {
     website_id: null
+  },
+  knocket: {
+    identifier: null
   },
   google_tag_manager: {
     tag_id: null,
@@ -551,10 +565,6 @@ module.exports = {
   pjax: {
     enable: false,
     exclude: null
-  },
-  aplayerInject: {
-    enable: false,
-    per_page: true
   },
   snackbar: {
     enable: false,

@@ -403,7 +403,6 @@ copy:
     enable: true
     limit_count: 150
 
-# Need to install the hexo-wordcount plugin
 wordcount:
   enable: false
   post_wordcount: true
@@ -415,6 +414,16 @@ busuanzi:
   site_uv: true
   site_pv: true
   page_pv: true
+  # Some third-party providers look for different element IDs/classes.
+  # Leave blank to keep the default busuanzi IDs (`busuanzi_value_*`).
+  element_id:
+    site_uv:
+    site_pv:
+    page_pv:
+  element_class:
+    site_uv:
+    site_pv:
+    page_pv:
 
 # --------------------------------------
 # Math
@@ -455,7 +464,9 @@ search:
   docsearch:
     appId:
     apiKey:
-    indexName:
+    # DocSearch v4/v5 index list. Accepts a string, a list of index names,
+    # or a list of { name, searchParameters } objects.
+    indices:
     option:
 
 # --------------------------------------
@@ -557,6 +568,7 @@ artalk:
   server:
   site:
   visitor: false
+  vote: false
   option:
 
 # --------------------------------------
@@ -564,6 +576,8 @@ artalk:
 # --------------------------------------
 
 chat:
+  # Choose: chatra/tidio/crisp/knocket
+  # Leave it empty if you don't need chat
   use:
   rightside_button: false
   button_hide_show: false
@@ -576,6 +590,10 @@ tidio:
 
 crisp:
   website_id:
+
+# https://trtc.io/solutions/knocket
+knocket:
+  identifier:
 
 # --------------------------------------
 # Analysis
@@ -810,6 +828,9 @@ aplayerInject:
   enable: false
   per_page: true
 
+# Snackbar - Toast Notification
+# https://github.com/polonel/SnackBar
+# position: top-left / top-center / top-right / bottom-left / bottom-center / bottom-right
 snackbar:
   enable: true
   position: bottom-left
@@ -856,3 +877,54 @@ CDN:
   version: true
   custom_format:
   option:
+    # abcjs_basic_js:
+    # activate_power_mode:
+    # algolia_js:
+    # algolia_search:
+    # artalk_css:
+    # artalk_js:
+    # blueimp_md5:
+    # busuanzi:
+    # canvas_fluttering_ribbon:
+    # canvas_nest:
+    # canvas_ribbon:
+    # chartjs:
+    # click_heart:
+    # clickShowText:
+    # disqusjs:
+    # disqusjs_css:
+    # docsearch_css:
+    # docsearch_js:
+    # egjs_infinitegrid:
+    # fancybox:
+    # fancybox_css:
+    # fireworks:
+    # fontawesome:
+    # gitalk:
+    # gitalk_css:
+    # giscus:
+    # instantpage:
+    # katex:
+    # katex_copytex:
+    # lazyload:
+    # local_search:
+    # main:
+    # main_css:
+    # mathjax:
+    # medium_zoom:
+    # mermaid:
+    # prismjs_autoloader:
+    # prismjs_js:
+    # prismjs_lineNumber_js:
+    # pjax:
+    # sharejs:
+    # sharejs_css:
+    # snackbar:
+    # snackbar_css:
+    # translate:
+    # twikoo:
+    # typed:
+    # utils:
+    # valine:
+    # waline_css:
+    # waline_js:
