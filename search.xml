@@ -2,7 +2,7 @@
 <search>
 
 
-<entry><title>sing-box 一键脚本搭建教程：Reality、HY2 与客户端导入</title><url>/2026/10/23/skybyte-sing-box-install-guide/</url><content><![CDATA[<div class="sb-guide-intro"><strong>想用什么功能，就按表格选择。</strong><br>适用 SKYBYTE Manager <strong>v3.0.0</strong>。主菜单用字母，子菜单用数字，确认输入 <code>y</code>。<br><code>a → 1</code> 表示输入 <code>a</code>、回车，再输入 <code>1</code>、回车。表格路径均从主菜单开始；已经在子菜单时，直接选择编号。操作后留在当前菜单，<code>0</code> 返回上一层，主菜单 <code>q</code> 退出。</div>
+<entry><title>sing-box 一键脚本搭建教程：Reality、HY2 与客户端导入</title><url>/2026/10/23/skybyte-sing-box-install-guide/</url><content><![CDATA[<div class="sb-guide-intro"><strong>想用什么功能，就按表格选择。</strong><br>适用 SKYBYTE Manager <strong>v3.1.0</strong>。主菜单用字母，子菜单用数字，确认输入 <code>y</code>。<br><code>a → 1</code> 表示输入 <code>a</code>、回车，再输入 <code>1</code>、回车。表格路径均从主菜单开始；已经在子菜单时，直接选择编号。操作后留在当前菜单，<code>0</code> 返回上一层，主菜单 <code>q</code> 退出。</div>
 
 <p><strong>主菜单按用途分组：</strong></p>
 <div class="sb-guide-table"><table><thead><tr><th>分组</th><th>选择</th><th>功能</th></tr></thead><tbody>
@@ -91,6 +91,8 @@
 <tr><td>更新管理脚本</td><td><code>f → 4</code></td><td>检查正式版，确认后更新 SKYBYTE 管理菜单与功能。</td></tr>
 <tr><td>更新 sing-box 核心</td><td><code>f → 1</code></td><td>选择脚本已验证版本（可能降级）、最新稳定版或指定版本。</td></tr>
 <tr><td>备份 / 恢复</td><td><code>f → 2</code><br><code>f → 3</code></td><td>分别备份或恢复配置；用户当前用量与配额保留，配置和账本端口同步。备份含私钥，需妥善保存。</td></tr>
+<tr><td>定时检查管理脚本</td><td><code>f → 9</code></td><td>仅提醒新版。可选每天或每周一，默认时间 09:00。安装请用 f → 4。</td></tr>
+<tr><td>定时更新 sing-box 内核</td><td><code>f → 10</code></td><td>默认关闭。可选每天或每周一，默认时间 04:00，按服务器本地时间执行。只更新同一主版本的稳定版。更新会短暂断线，错过不补跑。选 1 可只检查不安装。</td></tr>
 <tr><td>管理脚本备份</td><td><code>f → 7 → 7</code></td><td>默认保留最近 10 份成功更新前的脚本备份，确认后调整。配置备份单独管理。</td></tr>
 <tr><td>选择卸载范围</td><td><code>g → 3</code></td><td>1 仅卸载管理脚本，2 仅卸载托管服务与配置，3 同时卸载。已有服务依赖脚本时，选项 1 会提示依赖并取消。私密备份仍保留。</td></tr>
 </tbody></table></div><p><strong>IPv6 备用前提：</strong>检测排除 WARP/WireGuard、TUN 等隧道网卡；代理出口不能当作入站地址。VPS 需已配置原生公网 IPv6，客户端网络也需支持 IPv6；云防火墙需放行实际 IPv6 TCP/UDP 端口。本机检测不等于公网可达，IPv6 也可能受限。节点参数与链接保存在本 VPS，请安装防火墙并做好保密。HY2 保留原 SNI 和证书验证；备用 JSON 为 <code>sing-box-client-ipv6.json</code>，IPv6 备用不使用 IPv4 端口跳跃。</p>
