@@ -123,3 +123,42 @@
 @media(max-width:768px) {
   .home-orbit .sky-globe {bottom:6%;width:min(108vw,49svh,440px)}
 }
+
+/* Article controls */
+#recent-posts .recent-post-item[hidden] {display:none!important}
+.sky-tools,.sky-tools [role=group] {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.sky-tools {margin-bottom:20px;justify-content:space-between;font-size:14px}
+.sky-tools :is(button,select) {
+  background:var(--card-bg);color:var(--font-color);border:1px solid #849db752;
+  border-radius:9px;padding:0 13px;height:40px;font:inherit;cursor:pointer
+}
+.sky-tools button:hover {border-color:#278399}
+.sky-tools button[aria-pressed=true] {background:#103951;color:#fff}
+[data-theme=dark] .sky-tools button[aria-pressed=true] {background:#a6edfa;color:#061c2b}
+.sky-tools :focus-visible {outline:3px solid #2894bc;outline-offset:2px}
+.sky-tools [role=status] {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(min-width:769px){
+  #page-header.full_page.home-orbit {height:clamp(445px,60svh,720px)}
+  .home-orbit .sky-globe {width:min(52vw,63svh,740px)}
+  .home-orbit + #content-inner.layout {padding-top:36px}
+}
+@media(max-width:768px){
+  #page-header.full_page.home-orbit {height:clamp(485px,68svh,630px)}
+  #page-header.home-orbit #site-info {top:68px}
+  .home-orbit .sky-globe {bottom:4%;width:min(85vw,calc(100% - 12px),clamp(235px,calc(68svh - 260px),350px))}
+  .sky-tools [role=group] {display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .sky-tools button {padding:0 3px}
+  .sky-tools [role=status] {position:static;clip-path:none;width:auto;height:auto}
+}
+@media(min-width:769px) and (max-width:1500px){
+  .home-orbit #nav #menus .site-page {font-size:14px;letter-spacing:0}
+  .home-orbit #nav #menus .menus_item {padding:0!important;margin:0}
+  .home-orbit #nav #menus .menus_item a.site-page {padding:6px 3px!important}
+}
+@media(min-width:769px) and (max-width:1180px){
+  .home-orbit #nav #menus .menus_items {display:none}
+  .home-orbit #nav #menus #toggle-menu {display:inline-block!important}
+}
+@media(min-width:1181px) and (max-width:1399px){
+  .home-orbit #nav #menus .menus_item .site-page > i {display:none}
+}

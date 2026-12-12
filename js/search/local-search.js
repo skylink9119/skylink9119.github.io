@@ -182,6 +182,8 @@ class LocalSearch {
   }
 
   fetchData () {
+    if (this.pending || this.isfetched) return
+    this.pending = true
     const isXml = !this.path.endsWith('json')
     fetch(this.path)
       .then(response => {
@@ -190,7 +192,6 @@ class LocalSearch {
       })
       .then(res => {
         // Get the contents from search data
-        this.isfetched = true
         this.datas = isXml
           ? [...new DOMParser().parseFromString(res, 'text/xml').querySelectorAll('entry')].map(element => ({
               title: element.querySelector('title').textContent,
@@ -205,12 +206,13 @@ class LocalSearch {
           data.url = decodeURIComponent(data.url).replace(/\/{2,}/g, '/')
           return data
         })
-        // Remove loading animation
+        if (!this.datas.length) throw new Error("Empty index")
+        this.isfetched = true
         window.dispatchEvent(new Event('search:loaded'))
       })
       .catch(error => {
         console.error('Local search data fetch failed:', error)
-        this.isfetched = true
+        this.pending = false
         this.datas = []
         window.dispatchEvent(new Event('search:loaded'))
       })
@@ -498,8 +500,8 @@ window.addEventListener('load', () => {
     btf.animateIn($searchMask, 'to_show 0.5s')
     btf.animateIn($searchDialog, 'titleScale 0.5s')
     setTimeout(() => { $input.focus() }, 300)
+    localSearch.fetchData()
     if (!loadFlag) {
-      !localSearch.isfetched && localSearch.fetchData()
       $input.addEventListener('input', debouncedInputEvent)
       loadFlag = true
     }
@@ -525,9 +527,8 @@ window.addEventListener('load', () => {
   const searchFnOnce = () => {
     document.querySelector('#local-search .search-close-button').addEventListener('click', closeSearch)
     $searchMask.addEventListener('click', closeSearch)
-    if (GLOBAL_CONFIG.localSearch.preload) {
-      localSearch.fetchData()
-    }
+    $input.setAttribute('aria-label', '搜索文章')
+    document.querySelector('.search-close-button').setAttribute('aria-label', '关闭搜索')
     localSearch.highlightSearchWords(document.getElementById('article-container'))
 
     // Pagination event delegation - only add if pagination is enabled
@@ -551,8 +552,19 @@ window.addEventListener('load', () => {
 
   window.addEventListener('search:loaded', () => {
     const $loadDataItem = document.getElementById('loading-database')
+    if (!$loadDataItem) return
+    if (!localSearch.isfetched) {
+      $loadDataItem.innerHTML = '<button type="button">加载失败，点击重试</button>'
+      $loadDataItem.firstChild.onclick = () => {
+        $loadDataItem.textContent = '数据加载中'
+        localSearch.fetchData()
+      }
+      return
+    }
     $loadDataItem.nextElementSibling.style.visibility = 'visible'
     $loadDataItem.remove()
+    if ($input.value.trim()) inputEventFunction()
+    if (!btf.isHidden($searchMask)) $input.focus()
   })
 
   searchClickFn()
