@@ -705,6 +705,18 @@ html[data-theme='dark'] #rightside #darkmode i::before {
     #nav.hide-menu #search-button span:not(.site-page) { display: inline; }
     #nav #toggle-menu, #nav.hide-menu #toggle-menu { display: none !important; }
 }
+@media(min-width:769px) and (max-width:1850px){
+    #nav #menus .site-page {font-size:14px;letter-spacing:0}
+    #nav #menus .menus_item {padding:0!important;margin:0}
+    #nav #menus .menus_item a.site-page {padding:6px 3px!important}
+}
+@media(min-width:769px) and (max-width:1180px){
+    #nav #menus .menus_items {display:none}
+    #nav #menus #toggle-menu {display:inline-block!important}
+}
+@media(min-width:1181px) and (max-width:1450px){
+    #nav #menus .menus_item .site-page > i {display:none}
+}
 @media (max-width: 768px) {
     #nav #menus .menus_items { display: none; }
     #nav #toggle-menu { display: inline-block; }

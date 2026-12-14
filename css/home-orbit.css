@@ -150,15 +150,3 @@
   .sky-tools button {padding:0 3px}
   .sky-tools [role=status] {position:static;clip-path:none;width:auto;height:auto}
 }
-@media(min-width:769px) and (max-width:1500px){
-  .home-orbit #nav #menus .site-page {font-size:14px;letter-spacing:0}
-  .home-orbit #nav #menus .menus_item {padding:0!important;margin:0}
-  .home-orbit #nav #menus .menus_item a.site-page {padding:6px 3px!important}
-}
-@media(min-width:769px) and (max-width:1180px){
-  .home-orbit #nav #menus .menus_items {display:none}
-  .home-orbit #nav #menus #toggle-menu {display:inline-block!important}
-}
-@media(min-width:1181px) and (max-width:1399px){
-  .home-orbit #nav #menus .menus_item .site-page > i {display:none}
-}
