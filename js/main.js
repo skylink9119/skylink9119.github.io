@@ -873,7 +873,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!$table.length) return
 
     $table.forEach(item => {
-      if (!item.closest('.highlight')) {
+      if (item.closest('.highlight, .table-wrap')) return
+      // Reuse custom scroll regions, preserving their labels and keyboard focus.
+      const parent = item.parentElement
+      if (parent.matches('.bwh-table, .sb-guide-table')) {
+        parent.classList.add('table-wrap')
+      } else {
         btf.wrap(item, 'div', { class: 'table-wrap' })
       }
     })

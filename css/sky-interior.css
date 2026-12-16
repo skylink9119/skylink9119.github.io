@@ -67,8 +67,79 @@
   background:#0a1a2a!important; border:1px solid #255068; border-radius:12px;
 }
 #content-inner #article-container figure.highlight .highlight-tools {background:#112c40!important}
-#content-inner #article-container table:not(figure table) th {background:#10344a;color:#ebfbff;border-color:#285269}
-#content-inner #article-container table:not(figure table) td {border-color:var(--sky-edge)}
+/* Width and padding must adapt immediately at layout breakpoints. */
+#content-inner.layout > :is(#post,#page) {transition-property:background-color,border-color,box-shadow}
+/* Article data tables. Code blocks use their own table layout. */
+#content-inner #article-container .table-wrap {
+  max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+  margin:1.35em 0;border:1px solid var(--sky-edge);border-radius:12px;
+  background:var(--card-bg);box-shadow:none;
+}
+#content-inner #article-container .table-wrap:focus-visible {outline:2px solid #2199b5;outline-offset:3px}
+#content-inner #article-container .table-wrap > table {
+  margin:0;border:0;border-spacing:0;border-collapse:separate;border-radius:0;
+  font-size:.9375rem;line-height:1.65;
+}
+#content-inner #article-container .table-wrap :is(th,td) {
+  min-width:0;padding:11px 14px;border:0;border-radius:0;
+  text-align:left;overflow-wrap:anywhere;
+}
+#content-inner #article-container .table-wrap thead th {
+  color:#ebfbff;background:#10344a;white-space:normal;word-break:keep-all;
+}
+#content-inner #article-container .table-wrap tbody tr {
+  --row-bg:var(--card-bg);background:var(--row-bg);
+}
+#content-inner #article-container .table-wrap tbody tr:nth-child(even) {--row-bg:#f4f8fb}
+[data-theme=dark] #content-inner #article-container .table-wrap tbody tr:nth-child(even) {--row-bg:#152739}
+@media(hover:hover) {
+  #content-inner #article-container .table-wrap tbody tr:hover {--row-bg:#e7f5fb}
+  [data-theme=dark] #content-inner #article-container .table-wrap tbody tr:hover {--row-bg:#19364a}
+}
+#content-inner #article-container .table-wrap tbody th {color:var(--sky-accent);background:var(--row-bg)}
+#content-inner #article-container .table-wrap tbody tr + tr > :is(th,td) {border-top:1px solid var(--sky-edge)}
+#content-inner #article-container .table-wrap caption {
+  color:var(--font-color);font-weight:600;text-align:left;padding:11px 14px;
+}
+#content-inner #article-container .bwh-table :is(th,td) {
+  white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums;
+}
+#content-inner #article-container .bwh-table tr > :first-child {
+  position:sticky;left:0;z-index:1;box-shadow:1px 0 var(--sky-edge);
+}
+/* Snap the six data columns in groups of two or three beside the plan name. */
+@supports (width:1cqw) {
+  #content-inner #article-container .bwh-table {container-type:inline-size;scroll-snap-type:x proximity}
+  @container (max-width:649px) {
+    #content-inner #article-container .bwh-table > table {
+      --plan:58px;
+      table-layout:fixed;min-width:0;width:calc(200cqw - var(--plan));
+    }
+    #content-inner #article-container .bwh-table tr > :first-child {width:var(--plan)}
+    #content-inner #article-container .bwh-table :is(td,th) {padding-inline:4px;font-size:13px}
+    #content-inner #article-container .bwh-table caption {
+      position:sticky;left:0;width:100cqw;white-space:normal;overflow-wrap:normal;
+    }
+    #content-inner #article-container .bwh-table thead th:not(:first-child) {
+      scroll-snap-align:start;scroll-margin-left:var(--plan);
+    }
+  }
+  @container (min-width:540px) and (max-width:649px) {
+    #content-inner #article-container .bwh-table > table {width:100%;table-layout:auto}
+  }
+  @container (max-width:304px) {
+    #content-inner #article-container .bwh-table > table {width:calc(300cqw - 2 * var(--plan))}
+  }
+}
+#content-inner #article-container .sb-guide-table code {white-space:normal;overflow-wrap:anywhere}
+#content-inner #article-container .table-wrap:not(.bwh-table,.sb-guide-table) td {min-width:6em}
+@media(max-width:768px) {
+  #content-inner #article-container .table-wrap > table {font-size:14px}
+  #content-inner #article-container .table-wrap :is(th,td,caption) {padding-block:9px}
+  #content-inner #article-container .table-wrap:not(.bwh-table) :is(th,td,caption) {padding-inline:10px}
+  #content-inner #article-container .sb-guide-table :is(th,td) {padding:9px 7px;font-size:13px}
+  #content-inner #article-container .sb-guide-table th {word-break:normal}
+}
 #content-inner .article-sort-item::before {border-color:#2199b5}
 #content-inner .article-sort {border-color:var(--sky-edge)}
 #content-inner .article-sort-item-title {font-weight:600}
@@ -84,7 +155,6 @@
 #page-header:not(.home-orbit) + #content-inner #article-container > h2:first-of-type:first-child,
 #page-header:not(.home-orbit) + #content-inner #article-container > style:first-child + h2 {margin-top:0}
 #page-header:not(.home-orbit) + #content-inner > :first-child {min-width:0;max-width:100%}
-#content-inner #article-container .table-wrap {max-width:100%;overflow-x:auto}
 @media(max-width:768px) {
   #content-inner #article-container > table {display:block;max-width:100%;overflow-x:auto}
   #content-inner #article-container {overflow-wrap:anywhere}
