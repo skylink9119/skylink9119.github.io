@@ -19,11 +19,27 @@
   <ellipse cx="444" cy="166" rx="272" ry="164" fill="url(#glow)"/>
   <g opacity=".44"><use href="#lines" y="42"/><use href="#lines" transform="translate(888 280) rotate(180)"/></g>
   <g transform="translate(444 159)">
-    <use href="#chip" y="46"/><use href="#chip" y="4"/><use href="#chip" y="-38"/>
-    <g transform="translate(0 -38) skewX(-18)" fill="#b4f7ff"><path d="M-33-13h15v26h-15zM-8-13H7v26H-8zM17-13h15v26H17z"/></g>
+    <use href="#chip" y="46"/>
+    <g class="mid"><use href="#chip" y="4"/></g>
+    <g class="top"><use href="#chip" y="-38"/>
+    <g transform="translate(0 -38) skewX(-18)" fill="#b4f7ff"><path d="M-33-13h15v26h-15zM-8-13H7v26H-8zM17-13h15v26H17z"/></g></g>
   </g>
-  <g stroke="#acffff" stroke-width="2" stroke-dasharray="30 510">
-    <path d="M0 62h112l62 62h140l49 49h35M720 178h-134l-49-49h-12"/>
+  <g fill="none" stroke="#93f8ff" stroke-linecap="round" stroke-width="2.3">
+    <path class="signal" d="M0 62h112l62 62h140l49 49"/>
+    <path class="signal slower" d="M0 267h161l64-64h41l30 30h110"/>
+    <path class="signal reverse" d="M720 32h-3l-42 42h-65l-42-42h-80"/>
+    <path class="signal" d="M720 204l-6-6h-140l-49-49"/>
   </g>
-  <style>@media(prefers-reduced-motion:no-preference){g[stroke-dasharray]{animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-540}}}</style>
+  <style>
+    .signal{stroke-dasharray:34 570;stroke-dashoffset:34}
+    @media(prefers-reduced-motion:no-preference){
+      .signal{animation:flow 4.8s linear infinite}
+      .slower{animation-delay:-2.4s;animation-duration:6s}
+      .reverse{animation-delay:-1.25s;animation-direction:reverse}
+      .mid{animation:drift 6s ease-in-out infinite}
+      .top{animation:drift 6s -.3s ease-in-out infinite;--lift:-10px}
+    }
+    @keyframes flow{to{stroke-dashoffset:-570}}
+    @keyframes drift{50%{transform:translateY(var(--lift,-5px))}}
+  </style>
 </svg>

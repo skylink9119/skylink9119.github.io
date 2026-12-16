@@ -367,47 +367,8 @@ html[data-theme='dark'] #aside-content .card-info .avatar-img {
    5. 导航栏优化
 ----------------------------------------------- */
 
-/* 导航栏毛玻璃效果（滚动后） */
-#nav.nav-fixed {
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-/* Larger navigation labels and icons; compact layouts retain the theme menu toggle. */
-#nav { font-size: 1rem !important; line-height: 1.5; }
-#nav .site-name { font-size: 1.25rem; font-weight: 650; letter-spacing: .02em; }
-@media screen and (min-width: 1101px) {
-    #nav {
-        font-size: 1.125rem !important;
-    }
-
-    #nav #menus .menus_item {
-        padding-left: 20px;
-    }
-}
-
-@media screen and (min-width: 769px) and (max-width: 1100px) {
-    #nav {
-        font-size: 1rem !important;
-    }
-
-    #nav #menus .menus_item {
-        padding-left: 13px;
-    }
-}
-
-#nav #menus .site-page,
-#nav #search-button .site-page {
-    font-size: inherit;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-}
-
-#nav #menus .site-page > i,
-#nav #search-button .site-page > i {
-    margin-right: 5px;
-    font-size: 1.1em;
-}
+#nav {font-size:1rem;line-height:1.5}
+#nav #menus .site-page > i {font-size:1.1em}
 
 /* 白天 / 黑暗模式：始终显示的液态玻璃切换按钮 */
 #rightside #darkmode {
@@ -692,32 +653,132 @@ html[data-theme='dark'] #rightside #darkmode i::before {
         !important;
 }
 
-/* Keep the desktop links available as their combined width changes. */
-#nav { opacity: 1; }
-@media (min-width: 769px) {
-    #nav { min-height: 60px; height: auto; padding: 6px clamp(12px, 2vw, 36px); }
-    #nav #blog-info { flex: 0 0 auto; margin-right: 1rem; }
-    #nav #menus { flex: 1; display: flex; align-items: center; justify-content: flex-end; min-width: 0; }
-    #nav #menus .menus_items { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px clamp(4px, .65vw, 14px); }
-    #nav #menus .menus_item { padding: 0; }
-    #nav #menus .menus_item a.site-page { display: inline-block; padding: 3px 2px; white-space: nowrap; }
-    #nav #search-button { flex: none; padding: 0 .65rem 0 0; }
-    #nav.hide-menu #search-button span:not(.site-page) { display: inline; }
-    #nav #toggle-menu, #nav.hide-menu #toggle-menu { display: none !important; }
+/* Shared navigation. Keep the masthead steady during PJAX swaps. */
+:root {
+  --sky-type: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --sky-ease: cubic-bezier(.22,.76,.24,1);
 }
-@media(min-width:769px) and (max-width:1850px){
-    #nav #menus .site-page {font-size:14px;letter-spacing:0}
-    #nav #menus .menus_item {padding:0!important;margin:0}
-    #nav #menus .menus_item a.site-page {padding:6px 3px!important}
+#page-header:not(.full_page), #nav.show, #content-inner, #footer {animation:none}
+#nav {
+  --sky-ink:#e0ebf5;
+  --sky-key:#96f2ff;
+  --sky-wash:#91e7ff16;
+  font-family:var(--sky-type);
+  opacity:1;
+  height:64px;
+  border-bottom:1px solid #bce8ff24;
+  background:linear-gradient(#0815259c,#08152536);
 }
-@media(min-width:769px) and (max-width:1180px){
-    #nav #menus .menus_items {display:none}
-    #nav #menus #toggle-menu {display:inline-block!important}
+#body-wrap #page-header.nav-fixed {z-index:91}
+#page-header.nav-fixed #nav {
+  top:-64px;
+  --sky-ink:var(--font-color);
+  --sky-key:#00657f;
+  --sky-wash:#159fc81a;
 }
-@media(min-width:1181px) and (max-width:1450px){
-    #nav #menus .menus_item .site-page > i {display:none}
+[data-theme=dark] #page-header.nav-fixed #nav {--sky-key:#92edff}
+#page-header.nav-fixed #nav #blog-info > a.nav-page-title:last-child {display:none}
+#page-header.nav-fixed #nav #blog-info > a.nav-site-title:first-child {display:inline}
+#page-header #nav #blog-info .site-name {
+  display:inline-flex;align-items:center;gap:11px;
+  font:750 20px/1.2 var(--sky-type);letter-spacing:.075em;text-shadow:none;
 }
-@media (max-width: 768px) {
-    #nav #menus .menus_items { display: none; }
-    #nav #toggle-menu { display: inline-block; }
+#page-header #nav #blog-info .site-name::before {
+  content:"";width:20px;height:18px;transform:skew(-21deg);
+  background:linear-gradient(90deg,#8feaff 24%,transparent 24% 38%,#58c2ef 38% 62%,transparent 62% 76%,#488ede 76%);
+}
+#page-header #nav #menus {
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+}
+#page-header #nav #menus .site-page {
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;white-space:nowrap;color:var(--sky-ink);
+  font:500 15px/1.5 var(--sky-type);letter-spacing:.015em;
+  text-shadow:none;text-decoration:none;padding:0 6px;height:40px;
+  transition:color .2s,background-color .2s;
+}
+#page-header #nav #menus .site-page:is(:hover,:focus-visible,[aria-current]) {
+  color:var(--sky-key);background:transparent;
+}
+#nav #menus .menus_item a.site-page::after {
+  display:block;content:"";position:absolute;bottom:0;left:6px;right:6px;
+  z-index:0;width:auto;height:2px;border-radius:3px;
+  background:currentColor;transform:scaleX(0);transition:transform .27s var(--sky-ease);
+}
+#nav #menus .menus_item a.site-page:is(:hover,:focus-visible,[aria-current])::after {transform:scaleX(1)}
+#nav #search-button, #nav #toggle-menu {padding:0}
+#nav #search-button .site-page::after,#nav #toggle-menu .site-page::after,
+#page-header #nav #search-button .site-page span,#nav #menus .menus_items {display:none}
+#page-header #nav #menus #search-button .search {width:40px;border-radius:50%;background:var(--sky-wash);font-size:16px}
+#page-header #nav #menus #toggle-menu {display:block}
+#page-header #nav #menus #toggle-menu .site-page {gap:7px;padding:0}
+#nav :focus-visible, #sidebar-menus a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+@media(min-width:1181px) {
+  #page-header #nav {padding:0 clamp(22px,2.6vw,56px)}
+  #nav #blog-info {flex:0 0 auto;margin-right:14px}
+  #nav #menus {flex:1;min-width:0}
+  #nav #menus .menus_items {display:flex;align-items:center;gap:clamp(4px,calc(5vw - 54px),24px)}
+  #nav #menus .menus_items .menus_item {padding:0}
+  #nav #menus .menus_item .site-page i {display:none}
+  #page-header #nav #menus #toggle-menu {display:none!important}
+  #nav #search-button {order:1;margin-left:6px}
+}
+@media(min-width:1181px) and (max-width:1279px) {
+  #page-header #nav #menus .site-page {padding-inline:4px;font-size:14.5px;letter-spacing:.01em}
+}
+@media(min-width:1440px) {
+  #page-header #nav #menus .site-page {font-size:16px}
+}
+@media(max-width:768px) {
+  #page-header #nav {height:56px}
+  #page-header.nav-fixed:not(.fixed) #nav {top:-56px}
+  #page-header #nav #blog-info .site-name {font-size:18px}
+  #page-header #nav #menus #search-button .search {background:none}
+  #page-header #nav #menus {gap:6px}
+}
+#sidebar #sidebar-menus {
+  width:min(88vw,330px);right:0;transform:translateX(100%);
+  visibility:hidden;transition:transform .32s var(--sky-ease),visibility 0s .32s;overscroll-behavior:contain;
+}
+#sidebar #sidebar-menus.open {visibility:visible;transform:none;transition-delay:0s}
+#sidebar #sidebar-menus .menus_items .site-page {
+  font:500 16px/1.6 var(--sky-type);letter-spacing:.02em;
+  padding:10px 14px;margin:2px 10px;border-radius:9px;
+}
+#sidebar #sidebar-menus .menus_items .site-page[aria-current] {background:#2cbfe520;color:#046983}
+[data-theme=dark] #sidebar #sidebar-menus .menus_items .site-page[aria-current] {color:#96f2ff}
+#sidebar #sidebar-menus.open > * {animation:none}
+#skyline-reading-progress {width:100%;transform:scaleX(0);transform-origin:left;transition:opacity .2s}
+
+#sky-pointer {position:fixed;inset:0;pointer-events:none;overflow:hidden;contain:strict;z-index:9998}
+#sky-pointer svg {
+  position:absolute;width:128px;height:128px;overflow:visible;fill:none;
+  stroke:#1bb6e9;stroke-width:1.25;stroke-linejoin:round;stroke-opacity:.78;
+}
+#sky-pointer :is(circle,.spark) {fill:#d3ffff;stroke:#009aca;stroke-width:1;stroke-opacity:1}
+[data-theme=dark] #sky-pointer svg, body:has(#page-header:hover) #sky-pointer svg {stroke:#8ceaff}
+[data-theme=dark] #sky-pointer :is(circle,.spark), body:has(#page-header:hover) #sky-pointer :is(circle,.spark) {
+  fill:#fff;stroke:#70edff;filter:drop-shadow(0 0 3px #1adfff);
+}
+
+@keyframes sky-rise {from {opacity:.15;translate:0 13px} to {opacity:1;translate:0 0}}
+@keyframes sky-unfold {from {opacity:.4;scale:.95} to {opacity:1;scale:1}}
+@keyframes sky-breathe {50% {translate:0 4px;opacity:.55}}
+@media(prefers-reduced-motion:no-preference) {
+  #page-header.home-orbit #site-title,
+  #page-header:not(.home-orbit) :is(#page-site-info #site-title,#post-info h1.post-title) {
+    animation:sky-rise .48s var(--sky-ease) backwards;
+  }
+  #page-header.home-orbit #site-subtitle, #post-info #post-meta {animation:sky-rise .46s .06s var(--sky-ease) backwards}
+  #page-header .sky-actions, #page-header #site_social_icons {animation:sky-rise .46s .12s var(--sky-ease) backwards}
+  #page-header:not(.home-orbit)::before,.home-orbit .sky-globe {animation:sky-unfold .8s var(--sky-ease) backwards}
+  #page-header .scroll-down-effects {animation:sky-breathe 2.4s ease-in-out infinite}
+  #content-inner :is(#post,#page,#archive,#tag,#category), .sky-heading,.sky-tools {animation:sky-rise .38s .045s var(--sky-ease) backwards}
+  #content-inner .sky-arrive {animation:sky-rise .42s var(--sky-delay,0s) var(--sky-ease) backwards}
+  #sidebar #sidebar-menus.open .menus_items {animation:sky-rise .28s .08s var(--sky-ease) backwards}
+  #aside-content .fa-shake {animation-iteration-count:1}
+}
+@media(prefers-reduced-motion:reduce) {
+  #page-header *,#content-inner .sky-arrive {animation:none!important}
+  #sky-pointer {display:none}
 }
