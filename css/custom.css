@@ -713,21 +713,20 @@ html[data-theme='dark'] #rightside #darkmode i::before {
 #page-header #nav #menus #toggle-menu {display:block}
 #page-header #nav #menus #toggle-menu .site-page {gap:7px;padding:0}
 #nav :focus-visible, #sidebar-menus a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
-@media(min-width:1181px) {
+@media(min-width:1260px) {
   #page-header #nav {padding:0 clamp(22px,2.6vw,56px)}
   #nav #blog-info {flex:0 0 auto;margin-right:14px}
   #nav #menus {flex:1;min-width:0}
-  #nav #menus .menus_items {display:flex;align-items:center;gap:clamp(4px,calc(5vw - 54px),24px)}
+  #nav #menus .menus_items {display:flex;align-items:center;gap:clamp(3px,calc(5vw - 60px),24px)}
   #nav #menus .menus_items .menus_item {padding:0}
   #nav #menus .menus_item .site-page i {display:none}
   #page-header #nav #menus #toggle-menu {display:none!important}
   #nav #search-button {order:1;margin-left:6px}
-}
-@media(min-width:1181px) and (max-width:1279px) {
-  #page-header #nav #menus .site-page {padding-inline:4px;font-size:14.5px;letter-spacing:.01em}
-}
-@media(min-width:1440px) {
-  #page-header #nav #menus .site-page {font-size:16px}
+  #page-header #nav #menus .site-page {
+    padding-inline:clamp(4px,calc(0.6vw - 3.6px),6px);
+    font-size:clamp(14px,calc(0.7vw + 5.1px),16px);
+    letter-spacing:.01em;
+  }
 }
 @media(max-width:768px) {
   #page-header #nav {height:56px}
