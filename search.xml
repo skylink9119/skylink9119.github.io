@@ -2,14 +2,15 @@
 <search>
 
 
-<entry><title>用 ShellCraft 搭建 Reality 节点：从 SSH 登录到扫码导入</title><url>/2026/12/26/shellcraft-skybyte-reality-guide/</url><content><![CDATA[<p>手里有一台新 VPS，在 ShellCraft 里填好地址后，右边的端口该填多少？先看服务商给你的 <strong>SSH 登录端口</strong>。视频里填的是 <code>222</code>，而手机连节点用的是 <strong>TCP 443</strong>。把这两个端口分清楚，后面的步骤就好跟了。</p>
+<entry><title>用 ShellCraft 搭建 Reality 节点：从 SSH 登录到扫码导入</title><url>/2026/12/26/shellcraft-skybyte-reality-guide/</url><content><![CDATA[<p class="sc-yt"><strong><a href="https://youtu.be/8KQ0zbcVFuc" target="_blank" rel="noopener noreferrer">在 YouTube 观看完整视频教程</a></strong></p>
+<p>手里有一台新 VPS，在 ShellCraft 里填好地址后，右边的端口该填多少？先看服务商给你的 <strong>SSH 登录端口</strong>。视频里填的是 <code>222</code>，而手机连节点用的是 <strong>TCP 443</strong>。把这两个端口分清楚，后面的步骤就好跟了。</p>
 <p>这次我用 <a href="https://github.com/skylink9119/ShellCraft">ShellCraft</a> 连接一台 Debian 或 Ubuntu 服务器，按 SKYBYTE 脚本的提示搭建 <strong>VLESS + Reality + Vision</strong>。这条路线不用买域名或申请证书。最后用分屏对照三个公网 IP，看看浏览器请求从哪里出去。</p>
 <!-- more -->
 
 <blockquote>
 <p><strong>对照视频操作时请注意</strong>，演示使用本地会话和测试数据，在最后的安装确认处按了 <code>n</code>。你在自己的 VPS 上完成核对后，要输入 <code>y</code> 才会安装。二维码和链接请使用自己终端里生成的那一份。</p>
 </blockquote>
-<p><strong>视频进度</strong>　00:19 新建 SSH 会话 · 00:59 检查端口 · 01:16 复制脚本 · 01:36 安装向导 · 02:50 查看服务 · 03:03 扫码 · 03:29 复制链接 · 03:52 分屏验证</p>
+<div class="sc-yt-chapters"><strong>视频章节</strong><ul><li><a href="https://youtu.be/8KQ0zbcVFuc?t=19" target="_blank" rel="noopener noreferrer">00:19 新建 SSH 会话</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=59" target="_blank" rel="noopener noreferrer">00:59 检查端口</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=76" target="_blank" rel="noopener noreferrer">01:16 复制脚本</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=96" target="_blank" rel="noopener noreferrer">01:36 安装向导</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=170" target="_blank" rel="noopener noreferrer">02:50 查看服务</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=183" target="_blank" rel="noopener noreferrer">03:03 扫码</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=209" target="_blank" rel="noopener noreferrer">03:29 复制链接</a></li><li><a href="https://youtu.be/8KQ0zbcVFuc?t=232" target="_blank" rel="noopener noreferrer">03:52 分屏验证</a></li></ul></div>
 <blockquote>
 <p>本文按 <a href="https://sky9119.cc/sing-box/">SKYBYTE 一键安装页</a> 的短命令和 <a href="https://github.com/skylink9119/sing-box-v2/releases/tag/v3.1.6">Manager v3.1.6 发布文件</a> 编写。短命令会跟随发布版更新。以后菜单编号有变化，优先看功能名称。</p>
 </blockquote>
