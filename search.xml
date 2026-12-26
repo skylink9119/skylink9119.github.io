@@ -79,7 +79,7 @@
 <h3>用系统终端登录的替代方法</h3>
 <p>已经在 ShellCraft 里连上的读者可直接跳到下方的环境检查。</p>
 <p>Windows 打开 PowerShell，macOS 打开「终端」。在<strong>自己的电脑</strong>上输入下面这条命令。</p>
-<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>ssh -p 222 root@203.0.113.10</pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>ssh -p 222 -l root 203.0.113.10</pre></td></tr></tbody></table></figure>
 <p>首次连接时，把终端显示的主机密钥指纹与服务商提供的记录核对，一致后再输入 <code>yes</code>。输入密码时屏幕上通常看不到字符，输完直接回车。如果服务商给的是密钥，在 SSH 工具里选择对应私钥即可。</p>
 <h3>在 VPS 上检查环境和端口</h3>
 <p>有的 Ubuntu 服务器默认用 <code>ubuntu</code> 账户登录。把命令中的 <code>root</code> 换成实际用户名，登录后，有 sudo 权限的用户执行 <code>sudo -i</code>。接下来在 <strong>VPS 的终端</strong>里检查环境。</p>
@@ -239,7 +239,7 @@ ss -lntp &#39;sport = :443&#39;</pre></td></tr></tbody></table></figure>
 </tr>
 </tbody></table></div>
 <p>例如，本文的 root 账户可以在<strong>自己电脑的新终端</strong>里执行下面这条命令，把 YAML 下载到当前目录。注意 <code>scp</code> 的端口参数是大写 <code>-P</code>，命令末尾的点也要保留。</p>
-<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>scp -P 222 root@203.0.113.10:/etc/singbox-v2/clash-verge.yaml .</pre></td></tr></tbody></table></figure>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>scp -P 222 -o User=root 203.0.113.10:/etc/singbox-v2/clash-verge.yaml .</pre></td></tr></tbody></table></figure>
 <p>使用 Clash Verge 时，把文件导入本地配置并启用，在 <code>SKYBYTE</code> 策略组里选中节点，打开系统代理。使用脚本生成的完整 sing-box JSON 时，默认提供 <code>127.0.0.1:1080</code> 本地混合代理，应用还要把流量交给这个端口。不要把服务端的 <code>/etc/sing-box/config.json</code> 下载来当客户端配置。</p>
 <h2 id="verify">七、怎样确认流量真的走了 VPS？</h2>
 <p>我一般会对照三个 IPv4 地址。测试使用 <a href="https://www.ipify.org/">ipify 的 IPv4 查询接口</a>，它能看到这次请求的公网来源。先暂停其他代理或 VPN，避免几条线路混在一起。</p>
