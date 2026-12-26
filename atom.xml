@@ -12,8 +12,340 @@
   <rights>All rights reserved 2026, SKYBYTE</rights>
   <subtitle>网络、硬件与效率工具，让技术更好用</subtitle>
   <title>SKYBYTE</title>
-  <updated>2026-10-28T00:00:00.000Z</updated>
+  <updated>2026-12-26T08:07:55.000Z</updated>
 
+<entry><author><name>SKYBYTE</name></author><category term="技术教程" scheme="https://sky9119.cc/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/><category term="sing-box" scheme="https://sky9119.cc/tags/sing-box/"/><category term="VLESS" scheme="https://sky9119.cc/tags/VLESS/"/><category term="Reality协议" scheme="https://sky9119.cc/tags/Reality%E5%8D%8F%E8%AE%AE/"/><category term="Hysteria2" scheme="https://sky9119.cc/tags/Hysteria2/"/><category term="一键脚本" scheme="https://sky9119.cc/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/"/><category term="VPS" scheme="https://sky9119.cc/tags/VPS/"/><content type="html"><![CDATA[<p>手里有一台新 VPS，在 ShellCraft 里填好地址后，右边的端口该填多少？先看服务商给你的 <strong>SSH 登录端口</strong>。视频里填的是 <code>222</code>，而手机连节点用的是 <strong>TCP 443</strong>。把这两个端口分清楚，后面的步骤就好跟了。</p>
+<p>这次我用 <a href="https://github.com/skylink9119/ShellCraft">ShellCraft</a> 连接一台 Debian 或 Ubuntu 服务器，按 SKYBYTE 脚本的提示搭建 <strong>VLESS + Reality + Vision</strong>。这条路线不用买域名或申请证书。最后用分屏对照三个公网 IP，看看浏览器请求从哪里出去。</p>
+<!-- more -->
+
+<blockquote>
+<p><strong>对照视频操作时请注意</strong>，演示使用本地会话和测试数据，在最后的安装确认处按了 <code>n</code>。你在自己的 VPS 上完成核对后，要输入 <code>y</code> 才会安装。二维码和链接请使用自己终端里生成的那一份。</p>
+</blockquote>
+<p><strong>视频进度</strong>　00:19 新建 SSH 会话 · 00:59 检查端口 · 01:16 复制脚本 · 01:36 安装向导 · 02:50 查看服务 · 03:03 扫码 · 03:29 复制链接 · 03:52 分屏验证</p>
+<blockquote>
+<p>本文按 <a href="https://sky9119.cc/sing-box/">SKYBYTE 一键安装页</a> 的短命令和 <a href="https://github.com/skylink9119/sing-box-v2/releases/tag/v3.1.6">Manager v3.1.6 发布文件</a> 编写。短命令会跟随发布版更新。以后菜单编号有变化，优先看功能名称。</p>
+</blockquote>
+<h2 id="ports">一、先选好路线，记下两个端口</h2>
+<p>只想跟着做一遍，选 <strong>VLESS + Reality + Vision</strong>。它走 TCP，第一次导入只需要一条链接或一个二维码。脚本也推荐尝试 Hysteria2，简称 HY2。它走 UDP，自动安装时还要处理自签名证书，放到文末单独讲。</p>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>从主菜单进入</th>
+<th>需要确认的端口</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>新 VPS，按本文安装 Reality</td>
+<td><code>a → 1</code></td>
+<td>TCP 443</td>
+</tr>
+<tr>
+<td>TCP 443 已有网站在用</td>
+<td><code>a → 6 → 1</code></td>
+<td>另选空闲 TCP 端口，例如 8443</td>
+</tr>
+<tr>
+<td>新 VPS，只装 HY2</td>
+<td><code>a → 2</code></td>
+<td>UDP 443，另核对跳跃范围</td>
+</tr>
+<tr>
+<td>新 VPS，同时装两种协议</td>
+<td><code>a → 4</code></td>
+<td>TCP 443 和 UDP 443，另核对跳跃范围</td>
+</tr>
+</tbody></table></div>
+<p>先打开服务商控制台，找到 VPS 的<strong>公网 IPv4、SSH 登录用户名、SSH 端口、密码或密钥</strong>。再找到网页控制台（有些商家叫 VNC 或 Console），万一改错防火墙规则，还能从这里登录。</p>
+<p>下面用 <code>203.0.113.10</code> 代表 VPS，用 <code>222</code> 代表 SSH 端口。<strong>这两个都是示例，请换成你自己的值。</strong> 如果后台写的 SSH 端口是 <code>22</code>，下面所有登录命令就用 <code>22</code>。节点仍然用 <code>443</code>。</p>
+<p>在服务商后台找「安全组」「云防火墙」或「入站规则」。如果启用了入站限制，先检查这两条规则。</p>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>协议和端口</th>
+<th>允许谁连接</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>远程管理 VPS</td>
+<td>TCP 222，按实际值替换</td>
+<td>保留现有登录权限，有固定管理 IP 时可限定到该 IP</td>
+</tr>
+<tr>
+<td>手机和电脑连接节点</td>
+<td>TCP 443</td>
+<td>覆盖实际使用的网络。只允许家里公网 IP 时，手机切到蜂窝网络就可能连不上</td>
+</tr>
+</tbody></table></div>
+<p>只装 Reality，无需为它放行 UDP 443、端口跳跃范围或网页面板端口。若服务器是共享 IP、NAT 映射或纯 IPv6，本文的公网 IPv4 示例不直接适用，先看脚本里的「受限网络部署」或「IPv6 Reality」选项。</p>
+<h2 id="shellcraft">二、用 ShellCraft 新建 SSH 会话</h2>
+<p>从 <a href="https://github.com/skylink9119/ShellCraft/releases/latest">ShellCraft 发布页</a> 选择适合电脑系统的安装包。截图使用 ShellCraft 0.6.6，使用 0.6.5 也可以跟着操作。打开欢迎页，点「新建 SSH 会话」。</p>
+<ol>
+<li><strong>会话名称</strong>填 <code>Tokyo-01</code>。这是本机列表里的名字，可以按机房或用途命名。</li>
+<li><strong>主机地址</strong>填服务器公网 IPv4，<strong>端口</strong>填服务商给的 SSH 登录端口。图中的 <code>203.0.113.10</code> 是文档示例地址，不能直接连接。</li>
+<li><strong>用户名</strong>填服务商分配的账号。用密码登录可以先把密码栏留空，连接时再输入。用密钥登录就在「认证方式」里选「私钥」，按提示指定本机的私钥文件。</li>
+<li>点「保存会话」，从左侧打开 <code>Tokyo-01</code>，输入认证信息，点「连接」。首次连接会出现主机指纹，请通过服务商控制台等可信渠道核对，完全一致后再点「信任并继续」。指纹不一致时先停下来，检查地址和服务器是否重装过。</li>
+</ol>
+<p><img loading="lazy" width="3900" height="2400" src="https://sky9119.cc/img/shellcraft-reality/session.png" alt="ShellCraft 新建 SSH 会话，示例地址为 203.0.113.10，登录端口为 222"></p>
+<h3>用系统终端登录的替代方法</h3>
+<p>已经在 ShellCraft 里连上的读者可直接跳到下方的环境检查。</p>
+<p>Windows 打开 PowerShell，macOS 打开「终端」。在<strong>自己的电脑</strong>上输入下面这条命令。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>ssh -p 222 root@203.0.113.10</pre></td></tr></tbody></table></figure>
+<p>首次连接时，把终端显示的主机密钥指纹与服务商提供的记录核对，一致后再输入 <code>yes</code>。输入密码时屏幕上通常看不到字符，输完直接回车。如果服务商给的是密钥，在 SSH 工具里选择对应私钥即可。</p>
+<h3>在 VPS 上检查环境和端口</h3>
+<p>有的 Ubuntu 服务器默认用 <code>ubuntu</code> 账户登录。把命令中的 <code>root</code> 换成实际用户名，登录后，有 sudo 权限的用户执行 <code>sudo -i</code>。接下来在 <strong>VPS 的终端</strong>里检查环境。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>whoami
+cat /etc/os-release
+ps -p 1 -o comm=
+ss -lntp &#39;sport = :443&#39;</pre></td></tr></tbody></table></figure>
+<p>前三项应分别看到 <code>root</code>、Debian 或 Ubuntu 的系统信息、<code>systemd</code>。最后一条检查本机有没有程序监听 TCP 443。</p>
+<ul>
+<li><strong>只有表头，下面没有记录</strong>，继续自动安装。</li>
+<li><strong>看到 nginx、Caddy 等进程</strong>，先保留原来的服务，按第四节的自定义端口操作。</li>
+<li><strong>已有 sing-box 或同名配置</strong>，先查清谁在管理。若本来就是 SKYBYTE 安装的，运行 <code>sb</code> 查看现有节点。不要为了通过安装检查直接删配置。</li>
+</ul>
+<h2 id="install">三、复制博客的安装命令</h2>
+<p>进入 <a href="https://sky9119.cc/sing-box/">SKYBYTE 一键安装脚本</a>，点击「复制安装命令」。切回 ShellCraft，确认标签页是刚才的 <code>Tokyo-01</code>，点终端右上方的「粘贴」。核对地址为 <code>https://sky9119.cc/sb.sh</code>，确认信任来源后按回车。命令在窄窗口中可能折行，只需执行一次。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>(command -v curl &gt;/dev/null || (apt-get update &amp;&amp; apt-get install -y curl ca-certificates)) &amp;&amp; (s=$(curl -qfsSLm60 --proto &#39;=https&#39; https://sky9119.cc/sb.sh) &amp;&amp; bash -c &quot;${s:?}&quot;)</pre></td></tr></tbody></table></figure>
+<p>这条命令会在缺少 curl 时先安装 curl 和 CA 证书，再获取引导脚本。它以 root 权限运行，请确认来源。短命令对首次下载的引导文件没有固定摘要校验。如果希望先核对引导文件的 SHA-256，可以在同一页面展开固定版本一栏，改用那里的完整命令。两种方式选一种即可，固定版的菜单可能略有不同。</p>
+<p>首次出现语言选择时，输入 <code>1</code> 并回车，进入简体中文菜单。以后重新登录 VPS，在终端输入下面两个字母就能回来。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>sb</pre></td></tr></tbody></table></figure>
+<p><strong>菜单怎么读？</strong> 文中的 <code>a → 1</code> 表示先输入 <code>a</code>，回车，等下一层菜单出现，再输入 <code>1</code>，回车。不要把箭头一起粘进去。执行完通常还停在当前菜单，按 <code>0</code> 退一层，回到主菜单后用 <code>q</code> 退出。退出管理菜单后，已启动的节点会继续运行。</p>
+<p>如果精简系统提示 <code>ss: command not found</code>，可以在主菜单进入 <code>d → 1</code> 执行新服务器初始化。确认后，系统升级和额外运维工具都可以按需选择。完成后先退出菜单，重新检查端口。已经能正常检查的读者可以跳过这一步。</p>
+<h2 id="reality">四、安装 Reality，跟着提示逐项填写</h2>
+<p>在主菜单输入 <code>a</code> 进入「节点安装」，再输入 <code>1</code> 选择「安装 Reality + Vision」。如果你在第二节发现 TCP 443 已被占用，请直接看本节末尾的自定义安装。</p>
+<h3>自动安装时，按提示逐项选择</h3>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>依次出现的项目</th>
+<th>本次输入</th>
+<th>这样选的原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>节点名称前缀</td>
+<td><code>Tokyo-01</code></td>
+<td>脚本会补上协议名，导入后可认出 <code>Tokyo-01-Reality</code></td>
+</tr>
+<tr>
+<td>开启 BBR + FQ</td>
+<td><code>y</code></td>
+<td>让脚本检查系统是否支持这项 TCP 优化。也可以先选 <code>n</code></td>
+</tr>
+<tr>
+<td>安装并开启 UFW</td>
+<td>视频选 <code>n</code></td>
+<td>新 VPS 如需启用，先确认实际 SSH 端口已放行、网页控制台可用，再选 <code>y</code></td>
+</tr>
+<tr>
+<td>检查离线二维码功能</td>
+<td><code>y</code></td>
+<td>先测试终端能否画二维码，真正的节点二维码稍后从 <code>b → 4</code> 取</td>
+</tr>
+<tr>
+<td>核对计划并开始安装</td>
+<td>核对完再输 <code>y</code></td>
+<td>这里直接回车会取消本次安装</td>
+</tr>
+</tbody></table></div>
+<p>如果服务器已经跑着 Docker、网站或其他防火墙，先在 UFW 这一步选 <code>n</code>，核对原有规则并用现有防火墙放行节点端口。选 <code>n</code> 会跳过这项操作，已有设置会保留。</p>
+<p>接下来屏幕会显示「自动部署计划」。图中 UFW 显示「跳过」，因为演示里选了 <code>n</code>。检查下面四项，再决定是否继续。</p>
+<p><img loading="lazy" width="3900" height="2400" src="https://sky9119.cc/img/shellcraft-reality/plan.png" alt="ShellCraft 中的自动部署计划，Reality 与 Vision 使用 TCP 443，等待输入安装确认"></p>
+<ol>
+<li>协议是 <strong>Reality + Vision</strong>，节点前缀是 <code>Tokyo-01</code>。</li>
+<li>节点端口是 <strong>TCP 443</strong>，公网地址由脚本自动识别。</li>
+<li>默认握手网站是 <code>addons.mozilla.org</code>。这是 Reality 握手要用的域名。手机里「服务器地址」仍然应该是你的 <strong>VPS 公网 IP</strong>。</li>
+<li>如果选择了 UFW，找到脚本识别出的 SSH 端口。本例要看到 <code>222</code>。若没有识别到实际端口，先输入 <code>n</code> 取消，确认后再继续。</li>
+</ol>
+<p>看完声明、确认计划无误后输入 <code>y</code>。脚本会检查依赖、端口和握手网站，在线获取 sing-box 稳定版，生成参数并启动服务。屏幕上会出现多组客户端配置，暂时不用急着复制，稍后可以重新调出来。</p>
+<p><strong>看到「部署完成」后，再往下看几行。</strong> 节点安装、二维码、BBR 和 UFW 分开报告结果。如果只有 BBR 未完成，先检查服务。如果 UFW 未完成，先核对防火墙。已经装好的节点不用从头再装。</p>
+<h3>如果 443 已被占用，改用 8443 怎么填？</h3>
+<p>先在 VPS 上执行 <code>ss -lntp &#39;sport = :8443&#39;</code> 确认端口空闲。云安全组改为允许 <strong>TCP 8443</strong>，保留原网站的 443 规则。进入 <code>a → 6 → 1</code>，阅读声明并确认后，按以下顺序填写。</p>
+<ol>
+<li>本机 Reality TCP 端口填 <code>8443</code>。</li>
+<li>客户端连接的公网 IP 填自己的 VPS 公网 IPv4，或回车自动查询。</li>
+<li>本机监听地址族选 <code>2</code>，即本文使用的 IPv4。</li>
+<li>节点名称前缀填 <code>Tokyo-01</code>。握手域名保留默认值，按提示完成安装。</li>
+<li>如果出现配套设置提示，先核对已有服务。使用原防火墙时，单独放行 TCP 8443。</li>
+</ol>
+<p>从这里开始，后文所有<strong>节点端口</strong>都换成 <code>8443</code>。SSH 登录端口保持原值。</p>
+<h2 id="check">五、先确认服务，再检查两层防火墙</h2>
+<p>保留 ShellCraft 当前会话，在电脑的系统终端用第二节的命令发起一次独立的 SSH 登录。左右分屏可以共用原连接，无法证明新的 SSH 登录也能成功。<strong>新窗口也能登录</strong>，再关闭旧窗口。如果新连接失败，先用原会话或服务商网页控制台检查 SSH 放行规则。</p>
+<p>重新登录后输入 <code>sb</code>，在主菜单按下面的顺序检查。</p>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>菜单</th>
+<th>看什么</th>
+<th>正常时能看到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>e → 1 → 1</code></td>
+<td>sing-box 服务</td>
+<td><code>Active: active (running)</code>，以及实际节点端口</td>
+</tr>
+<tr>
+<td><code>b → 12 → 1</code></td>
+<td>已安装节点</td>
+<td>服务正常，TCP 443 正在监听，本机 TCP 连接成功</td>
+</tr>
+<tr>
+<td><code>d → 2 → 4</code></td>
+<td>UFW 状态</td>
+<td>启用 UFW 后应为 <code>active</code>，有实际 SSH 端口和 <code>443/tcp</code> 的允许规则</td>
+</tr>
+</tbody></table></div>
+<p>如果你打算用 UFW，但刚才跳过了自动配置，进入 <code>d → 2</code>。未安装时选 <code>1</code>，安装后选 <code>2</code>，按提示核对并输入真实 SSH 端口，确认后选 <code>4</code> 看结果。已经启用 UFW、只缺节点规则时，选 <code>5</code>，输入节点端口并选 TCP。</p>
+<p>现在回到<strong>自己电脑上未登录 VPS 的窗口</strong>，从外面试一次。Windows PowerShell 用这一条。</p>
+<figure class="highlight powershell"><table><tbody><tr><td class="code"><pre>Test-NetConnection 203.0.113.10 -Port 443</pre></td></tr></tbody></table></figure>
+<p>macOS 终端用这一条。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>nc -vz -w 5 203.0.113.10 443</pre></td></tr></tbody></table></figure>
+<p>Windows 看到 <code>TcpTestSucceeded : True</code>，或 Mac 看到 <code>succeeded</code>，说明从当前网络能建立 TCP 连接。若本机检查成功、外部测试超时，先回商家后台核对安全组绑定的实例、来源 IP、端口和 TCP 协议。端口通了，下一步才是验证节点参数和实际网页访问。</p>
+<h2 id="import">六、把节点导入手机或电脑</h2>
+<p>如果你只用一台设备，挑下面对应的一段做就行。脚本会针对不同客户端生成好几种格式，<strong>同一个节点看到多条链接很正常</strong>。</p>
+<blockquote>
+<p>节点链接和二维码都含有登录凭据。不要发到评论区、在线转换网站或公开群聊。录屏演示时，从生成配置开始就要遮挡终端内容。</p>
+</blockquote>
+<h3>iPhone 用 Shadowrocket（小火箭）</h3>
+<ol>
+<li>在电脑的 VPS 窗口回到脚本主菜单，进入 <code>b → 4</code>。</li>
+<li>找到标有 <code>Tokyo-01-Reality</code> 的二维码。鼠标移到二维码右下角，在 ShellCraft 里点「放大」，扫码后按 Esc 关闭预览。如果图案错行，缩小终端字号、加宽窗口，再选一次 <code>4</code>。</li>
+<li>打开小火箭的扫码功能，对准电脑屏幕上的完整二维码。导入后，在首页选中刚才的节点。</li>
+<li>打开连接开关，首次使用按 iOS 提示允许添加 VPN 配置。测试时可暂时将「全局路由」设为「代理」，完成后恢复平时的规则。</li>
+</ol>
+<p>如果你就在同一台手机上操作 SSH，进入 <code>b → 1</code>，找到 <strong>小火箭专用链接 / Shadowrocket</strong>，只复制对应节点的那一整行，在小火箭里从剪贴板导入。</p>
+<h3>Android 用 Manta</h3>
+<ol>
+<li>安装 <a href="https://github.com/skylink9119/Manta-Android-Releases/releases/latest">Manta 安卓版</a>。在 VPS 的 <code>b → 1</code> 输出里找到 <strong>v2rayN</strong> 区域，复制 <code>Tokyo-01-Reality</code> 下方以 <code>vless://</code> 开头的完整链接。</li>
+<li>打开 Manta，进入「节点 → 导入节点或订阅」，粘贴链接并保存。若用文件导入，可以选下文的完整 JSON 或 YAML。</li>
+<li>选中 <code>Tokyo-01-Reality</code>，设为日常出口。回到「概览」，选择 sing-box 内核和路由模式，启动连接。</li>
+<li>第一次启动按系统提示允许 VPN 请求。测试时确认浏览器请求使用这个节点，再做下一节的出口对比。</li>
+</ol>
+<h3>Windows 用 Manta 或 v2rayN</h3>
+<p><strong>在 ShellCraft 里复制完整链接。</strong> 回到主菜单，按 <code>b → 1</code>，找到 v2rayN 区域。从 <code>vless://</code> 的第一个字符拖到末尾 <code>#Tokyo-01-Reality</code> 的最后一个字母，点终端右上角的「复制选中内容」。屏幕上看起来有好几行，实际是一条链接。不要把上面的节点名称或下面的分隔线一起复制进去。</p>
+<p><strong>Manta</strong> 用户打开 <a href="https://github.com/skylink9119/Manta-Windows-Releases/releases/latest">Windows 版下载页</a>，按电脑的系统类型选择版本。使用便携版时，请先解压整个目录再运行程序。</p>
+<p>在「节点」里导入 <code>b → 1</code> 的 v2rayN 区域提供的标准 <code>vless://</code> 链接，手动选中 <code>Tokyo-01-Reality</code>，选择系统代理并连接。稍后在「实时连接」里搜索 <code>api.ipify.org</code>，可以看到这次访问匹配了哪条规则、实际选用了哪个出口。</p>
+<p><strong>v2rayN</strong> 用户复制 <code>b → 1</code> 输出中 v2rayN 区域的标准链接，在主界面用「从剪贴板导入」功能，选中新节点并设为活动服务器。在「系统代理」中选择「自动配置系统代理」。<a href="https://github.com/2dust/v2rayN/wiki/Description-of-system-proxy-routing">系统代理负责把浏览器请求交给客户端，客户端再按路由规则选择出口。</a></p>
+<h3>已经在用 Clash Verge 或 sing-box 客户端</h3>
+<p>在 <code>b → 1</code> 查看脚本列出的文件路径，或者从 <code>b → 2</code> 导出本地配置。这个操作只生成文件，不会创建可在线刷新的订阅网址。用可信的 SFTP 工具取回所需文件，作为新配置导入，保留原有配置方便切回。</p>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>可直接作为完整配置使用</th>
+<th>只适合合并到已有配置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Clash Verge / Mihomo</td>
+<td><code>clash-verge.yaml</code></td>
+<td><code>mihomo-proxies.yaml</code></td>
+</tr>
+<tr>
+<td>sing-box</td>
+<td><code>sing-box-client.json</code></td>
+<td><code>outbounds.json</code></td>
+</tr>
+</tbody></table></div>
+<p>例如，本文的 root 账户可以在<strong>自己电脑的新终端</strong>里执行下面这条命令，把 YAML 下载到当前目录。注意 <code>scp</code> 的端口参数是大写 <code>-P</code>，命令末尾的点也要保留。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>scp -P 222 root@203.0.113.10:/etc/singbox-v2/clash-verge.yaml .</pre></td></tr></tbody></table></figure>
+<p>使用 Clash Verge 时，把文件导入本地配置并启用，在 <code>SKYBYTE</code> 策略组里选中节点，打开系统代理。使用脚本生成的完整 sing-box JSON 时，默认提供 <code>127.0.0.1:1080</code> 本地混合代理，应用还要把流量交给这个端口。不要把服务端的 <code>/etc/sing-box/config.json</code> 下载来当客户端配置。</p>
+<h2 id="verify">七、怎样确认流量真的走了 VPS？</h2>
+<p>我一般会对照三个 IPv4 地址。测试使用 <a href="https://www.ipify.org/">ipify 的 IPv4 查询接口</a>，它能看到这次请求的公网来源。先暂停其他代理或 VPN，避免几条线路混在一起。</p>
+<p><strong>第一次，在手机或电脑上看直连地址。</strong> 关掉刚才的客户端连接，用浏览器打开 <a href="https://api.ipify.org/">api.ipify.org</a>，记下显示的地址 A。</p>
+<p><strong>第二次，在 VPS 上看服务器出口。</strong> 在 ShellCraft 右上方点「左右分屏」，左侧保留菜单，在右侧新终端的命令提示符后输入下面这条命令，记下地址 B。若只有一个窗口，可以按 <code>0</code> 返回主菜单，再按 <code>q</code> 退出后执行。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>curl -4fsS --max-time 10 https://api.ipify.org &amp;&amp; echo</pre></td></tr></tbody></table></figure>
+<p><strong>第三次，在同一台手机或电脑上看代理出口。</strong> 连接 <code>Tokyo-01-Reality</code>，确保测试域名走代理，重新打开 <a href="https://api.ipify.org/?format=json">查询页面</a>，记下 <code>ip</code> 后面的地址 C。</p>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>看到的结果</th>
+<th>怎么判断</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C 和 B 相同，且与 A 不同</td>
+<td>在本文的单出口环境下，这次浏览器请求已从 VPS 出去</td>
+</tr>
+<tr>
+<td>C 仍然等于 A</td>
+<td>先查系统代理、浏览器独立代理设置和分流规则，看看请求是否走了直连</td>
+</tr>
+<tr>
+<td>C 与 A、B 都不同</td>
+<td>检查客户端是否自动选了其他节点，或服务器是否另外配置了 WARP、多出口或中转</td>
+</tr>
+<tr>
+<td>VPS 可以查到 B，客户端却打不开</td>
+<td>先查第五节的公网 TCP 测试，再查客户端参数和日志</td>
+</tr>
+</tbody></table></div>
+<p>最后再打开一个你平时使用的网页，确认能加载内容。恢复日常分流规则后，如果查询页又显示本地 IP，先看这条规则是否让查询网站直连。一次出口测试只能说明这一次请求走了哪条线路。</p>
+<h2 id="hy2">八、已经有 Reality，怎样再加一条 HY2？</h2>
+<p>如果只需要一个能用的节点，做到上一节就可以了。想再测试 UDP 线路，可以在已有配置里追加 HY2，保留刚才正常工作的 Reality。</p>
+<ol>
+<li>先用 <code>f → 2</code> 备份配置。备份包含敏感信息，请妥善保存。</li>
+<li>进入 <code>b → 9 → 4</code> 添加协议，再选 <code>2</code>，即 Hysteria2。</li>
+<li>确认 UDP 443 空闲后，在监听端口处输入 <code>443</code>。这里即使 TCP 443 已给 Reality 使用，也能分别监听，因为两者用的协议不同。</li>
+<li>没有域名时，证书选 <code>1</code> 自动自签名，阅读提示后输入 <code>y</code>。去系统防火墙和云安全组分别确认 <strong>UDP 443</strong> 已放行。</li>
+<li><strong>追加时先用单端口测试。</strong> 新机通过 <code>a → 2</code> 或 <code>a → 4</code> 自动安装时，脚本会尝试设置 IPv4 的 <code>20000–30000/UDP</code> 跳跃。手动开启则走 <code>d → 5 → 1</code>，这个版本手动向导的结束端口默认是 <code>40000</code>。若想和自动范围一致，明确填入 <code>20000</code> 和 <code>30000</code>。用 <code>e → 1 → 1</code> 查看末尾的 <code>Hop</code> 规则，用 <code>d → 3</code> 检查 UFW。启用了跳跃，才需要在两层防火墙放行实际的 UDP 范围。</li>
+<li>回到 <code>b → 1</code> 重新取配置。使用支持的 Mihomo 客户端时，可重新导入完整的 <code>clash-verge.yaml</code>，在 <code>SKYBYTE</code> 组中手动切到 <code>Tokyo-01-HY2</code>，再做第七节测试。双协议配置如果仍选着 Reality，就还没测到 HY2。</li>
+</ol>
+<p><strong>自签名 HY2 有一个很容易忽略的步骤。</strong> 普通链接和二维码不会自动让手机信任服务器证书，也不包含完整的端口跳跃范围。脚本生成的完整 JSON 和 YAML 带有公开证书信任信息，导入后要确认客户端保留了它们。需要手动导入证书时，通过可信 SSH/SFTP 取回 <code>hy2-client-ca.pem</code> 或 <code>hy2-client-ca.cer</code>，核对服务器显示的 SHA-256 指纹，再按客户端支持的方式配置信任。</p>
+<p>如果客户端不能安全导入自签名证书，可以继续用已经验证的 Reality，或为 HY2 配置受客户端信任的正式证书。保留证书验证，服务端私钥留在 VPS。HY2 要用实际客户端请求验证，前面的 TCP 测试无法证明 UDP 可用。</p>
+<h2 id="help">九、连不上时，先看卡在哪一步</h2>
+<div class="sb-guide-table"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装时提示 APT 或 DPKG 正被占用</td>
+<td>等系统更新结束后重试。不要删除锁文件。遇到校验失败就停止，重新核对下载来源</td>
+</tr>
+<tr>
+<td>输入 <code>sb</code> 没出现菜单</td>
+<td>重新登录 SSH 或执行 <code>hash -r</code>，再运行 <code>sb</code>。若安装时提示快捷入口冲突，检查 <code>command -v sb</code> 的结果</td>
+</tr>
+<tr>
+<td>看到「已有配置或核心」</td>
+<td>原先用本脚本搭过就从 <code>b → 1</code> 查看。其他工具管理的服务先备份，避免直接覆盖</td>
+</tr>
+<tr>
+<td>服务没有运行</td>
+<td><code>e → 1 → 6</code> 检查配置，<code>e → 2</code> 看最近错误。修复后再用 <code>e → 1 → 3</code> 重启</td>
+</tr>
+<tr>
+<td>本机监听正常，外部 TCP 超时</td>
+<td>检查云安全组与 UFW 是否都允许当前网络访问实际 TCP 端口。换手机热点复测</td>
+</tr>
+<tr>
+<td>TCP 可以连接，Reality 握手失败</td>
+<td><code>b → 7</code> 核对地址、端口、UUID、SNI、公钥和 Short ID，另在客户端确认 Flow 为 <code>xtls-rprx-vision</code>。用 <code>d → 12 → 1</code> 检查握手网站，再从 <code>b → 1</code> 取新链接</td>
+</tr>
+<tr>
+<td>Wi-Fi 可用，切到蜂窝网络就失败</td>
+<td>核对安全组是否只放行了家里 IP，再看手机是否允许该客户端使用蜂窝数据</td>
+</tr>
+<tr>
+<td>Reality 可用，HY2 超时或报证书错误</td>
+<td>超时先查 UDP 端口和跳跃范围，证书错误先核对信任、指纹、服务器名称和系统时间</td>
+</tr>
+</tbody></table></div>
+<p>需要看日志时，可以从主菜单按 <code>q</code> 退出，在 VPS 上执行下面两条只读命令。</p>
+<figure class="highlight bash"><table><tbody><tr><td class="code"><pre>systemctl is-active sing-box
+journalctl -u sing-box -n 50 --no-pager</pre></td></tr></tbody></table></figure>
+<p>求助时，发系统版本、脚本版本、失败的步骤和打码后的报错就够了。完整节点链接、订阅地址、二维码和备份都留给自己。</p>
+<h2 id="manage">十、下次换手机，记住这几个入口</h2>
+<p>换手机时，登录 VPS，运行 <code>sb</code>，用 <code>b → 4</code> 重新扫码，或从 <code>b → 1</code> 再复制链接。原手机上的节点仍然有效。如果旧设备已经丢失，重新扫码不会撤销旧凭据，需要另行更换或停用相关凭据。</p>
+<p>要改节点端口，用 <code>b → 8</code>。先放行新端口，修改后重新导入，确认新连接能用再清理旧规则。更新前用 <code>f → 2</code> 做备份。更新管理菜单走 <code>f → 4</code>，更新 sing-box 内核走 <code>f → 1 → 2</code>。内核切换可能短暂断线，安排在空闲时间操作。</p>
+<p>其他功能可以查 <a href="https://sky9119.cc/2026/10/23/skybyte-sing-box-install-guide/">本站脚本功能对照表</a>。想看自动向导具体做了什么，可以对照 <a href="https://github.com/skylink9119/sing-box-v2">SKYBYTE Manager 项目说明</a> 和 <a href="https://github.com/skylink9119/sing-box-v2/blob/main/docs/AUTOMATIC-SETUP.md">自动部署说明</a>。</p>
+]]></content><id>https://skylink9119.github.io/2026/12/26/shellcraft-skybyte-reality-guide/</id><link href="https://sky9119.cc/2026/12/26/shellcraft-skybyte-reality-guide/"/><published>2026-12-26T08:07:55.000Z</published><title>用 ShellCraft 搭建 Reality 节点：从 SSH 登录到扫码导入</title><updated>2026-12-26T08:07:55.000Z</updated><summary>在 ShellCraft 里连接 Debian 或 Ubuntu VPS，用 SKYBYTE 脚本安装 sing-box，导入手机或电脑，再用左右分屏对比出口 IP。文中附端口冲突、握手失败和防火墙排查步骤。</summary></entry>
 <entry><author><name>SKYBYTE</name></author><category term="技术教程" scheme="https://sky9119.cc/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/><category term="sing-box" scheme="https://sky9119.cc/tags/sing-box/"/><category term="VLESS" scheme="https://sky9119.cc/tags/VLESS/"/><category term="Reality协议" scheme="https://sky9119.cc/tags/Reality%E5%8D%8F%E8%AE%AE/"/><category term="Hysteria2" scheme="https://sky9119.cc/tags/Hysteria2/"/><category term="一键脚本" scheme="https://sky9119.cc/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/"/><category term="VPS" scheme="https://sky9119.cc/tags/VPS/"/><content type="html"><![CDATA[<div class="sb-guide-intro"><strong>想用什么功能，就按表格选择。</strong><br>适用 SKYBYTE Manager <strong>v3.1.0</strong>。主菜单用字母，子菜单用数字，确认输入 <code>y</code>。<br><code>a → 1</code> 表示输入 <code>a</code>、回车，再输入 <code>1</code>、回车。表格路径均从主菜单开始；已经在子菜单时，直接选择编号。操作后留在当前菜单，<code>0</code> 返回上一层，主菜单 <code>q</code> 退出。</div>
 
 <p><strong>主菜单按用途分组：</strong></p>
