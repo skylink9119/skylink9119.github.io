@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 166" fill="#ffdf9b" role="img" aria-label="2027">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#fff4c8"/>
+      <stop offset=".38" stop-color="#ffdf99"/>
+      <stop offset=".75" stop-color="#ffc269"/>
+      <stop offset="1" stop-color="#fff1b9"/>
+    </linearGradient>
+    <path id="two" d="M4 143 C20 120 50 94 61 74 C68 62 71 52 70 40 C69 25 61 16 45 16 C32 16 21 22 17 32 C29 31 33 38 33 44 C33 51 28 57 20 57 C12 57 7 51 7 42 C7 26 25 10 50 10 C76 10 94 22 94 44 C94 63 81 77 59 94 C41 108 29 119 20 128 L67 128 Q87 128 94 107 L98 108 L90 146 H4 Z"/>
+    <path id="star" d="M0-16 Q1.5-1.6 12 0 Q1.5 1.6 0 16 Q-1.5 1.6-12 0 Q-1.5-1.6 0-16"/>
+    <g id="ray">
+      <path d="M0 -5 Q-1.4 -16 0 -31 Q1.4 -16 0 -5 M2.5 -8 L6.1 -21 L3.4 -8Z"/>
+      <circle cy="-36" r="1.45"/><circle cx="7.8" cy="-26.2" r="1"/>
+    </g>
+    <g id="fan">
+      <use href="#ray"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/>
+    </g>
+  </defs>
+  <g fill="url(#gold)" fill-rule="evenodd">
+    <use href="#two"/>
+    <path d="M161 9 C192 9 215 36 215 79 C215 119 193 149 161 149 C130 149 107 121 107 79 C107 36 131 9 161 9Z M161 14 C140 14 127 37 127 79 C127 120 139 144 161 144 C183 144 195 120 195 79 C195 38 182 14 161 14Z"/>
+    <use href="#two" x="221"/>
+    <path d="M335 10 H420 V14 C390 63 381 91 377 136 Q376 149 364 149 C356 149 352 144 353 135 C354 116 380 68 403 30 H353 Q335 30 329 52 H325 L333 9Z"/>
+  </g>
+  <g transform="translate(161 79) scale(.79 1.13)">
+    <use href="#fan"/><use href="#fan" transform="rotate(90)"/><use href="#fan" transform="rotate(180)"/><use href="#fan" transform="rotate(270)"/>
+    <circle r="2.5"/>
+  </g>
+  <use href="#star" transform="translate(103 17) scale(.8)"/>
+  <use href="#star" transform="translate(330 141)"/>
+  <use href="#star" transform="translate(222 52) scale(.42)"/>
+</svg>

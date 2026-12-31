@@ -1,0 +1,156 @@
+/* SKYBYTE · 2027. Shared across full loads and PJAX navigation. */
+:root {
+  --ny-red:#9e2427;
+  --ny-accent:#982229;
+  --ny-ink:#3c2425;
+  --ny-muted:#715957;
+  --ny-wash:#fff2e4;
+  --ny-line:#e9dacf;
+  --ny-paper:#faf6f0;
+  --ny-card:#fffefa;
+  --ny-nav:#fffaf3f5;
+  --ny-gold:#ffcd82;
+  --sky-border-hover:#cd9074;
+}
+html[data-theme=dark] {
+  --ny-accent:#ffcb88;
+  --ny-ink:#fff1e4;
+  --ny-muted:#dbc0b4;
+  --ny-wash:#3c2526;
+  --ny-line:#54353a;
+  --ny-paper:#190f14;
+  --ny-card:#27191e;
+  --ny-nav:#26161bf5;
+  --sky-border-hover:#b47d58;
+}
+html[data-theme] {
+  --glass-ink:var(--ny-ink); --glass-muted:var(--ny-muted);
+  --sky-border:var(--ny-line); --sky-canvas:var(--ny-paper);
+  --sky-surface:var(--ny-card); --sky-surface-solid:var(--ny-card);
+  --global-bg:var(--ny-paper); --font-color:var(--ny-ink);
+  --text-highlight-color:var(--ny-ink); --blockquote-color:var(--ny-muted);
+  --card-meta:var(--ny-muted); --sidebar-bg:var(--ny-paper);
+  --sidebar-menu-bg:var(--ny-card); --toc-link-color:var(--ny-muted);
+  --search-bg:var(--ny-paper); --search-input-color:var(--ny-ink); --search-a-color:var(--ny-ink);
+  --aurora-primary:var(--ny-accent); --aurora-primary-deep:var(--ny-accent);
+  --aurora-gradient:linear-gradient(110deg,#a32127,#d45132);
+  --aurora-gradient-soft:linear-gradient(110deg,#be493214,#ffba5517);
+  --btn-bg:var(--ny-red); --btn-hover-color:#b13927; --btn-color:white;
+  --hr-border:var(--ny-line); --hr-before-color:var(--ny-muted);
+  --scrollbar-color:#bb6a55;
+}
+html[data-theme] #body-wrap:has(#page-header:not(.home-orbit)),
+html[data-theme] body:has(#page-header) #body-wrap {
+  --sky-edge:var(--ny-line); --sky-accent:var(--ny-accent); --sky-tint:var(--ny-wash);
+  --card-bg:var(--ny-card);
+  background:var(--ny-paper);
+}
+::selection {background:#ffd786; color:#430d15}
+::-webkit-scrollbar-thumb {background:var(--scrollbar-color)}
+::-webkit-scrollbar-thumb:hover {background:#a6432e}
+
+/* Navigation stays legible over both the fireworks and the reading surface. */
+#page-header #nav {
+  --sky-ink:#fff4de; --sky-key:#ffce76; --sky-wash:#ffd7971d;
+  background:linear-gradient(#28020bcc,#37051099);
+  border-color:#f9c57235;
+}
+#page-header #nav #blog-info .site-name {color:var(--sky-ink)}
+#page-header #nav #blog-info .site-name::before {
+  background:linear-gradient(90deg,#ffe09c 24%,transparent 24% 38%,#ffaf61 38% 62%,transparent 62% 76%,#ff6a4c 76%);
+}
+html[data-theme] #page-header:is(.nav-fixed,.not-top-img) #nav {
+  --sky-ink:var(--ny-ink); --sky-key:var(--ny-accent); --sky-wash:var(--ny-wash);
+  background:var(--ny-nav) !important; border-color:var(--ny-line);
+}
+#sidebar #sidebar-menus .menus_items .site-page:is([aria-current],:hover,:focus-visible) {
+  background:var(--ny-wash); color:var(--ny-accent);
+}
+#body-wrap #page-header.not-top-img {height:64px; background:var(--ny-paper)!important}
+#body-wrap #page-header.not-top-img::before {content:none}
+#skyline-reading-progress {background:linear-gradient(90deg,#ab1120,#ff7b48,#ffd278); box-shadow:none}
+#sky-pointer svg {stroke:#b53728}
+#sky-pointer :is(circle,.spark) {stroke:#ac4029;fill:#ffd789}
+[data-theme=dark] #sky-pointer svg, body:has(#page-header:hover) #sky-pointer svg {stroke:#ffca71}
+[data-theme=dark] #sky-pointer :is(circle,.spark), body:has(#page-header:hover) #sky-pointer :is(circle,.spark) {
+  fill:#fff7db;stroke:#ffca71;filter:drop-shadow(0 0 3px #ffb227)
+}
+
+/* Retain the article title, original dates and all metadata. */
+#body-wrap #page-header:is(.post-bg,.not-home-page) {
+  background:linear-gradient(105deg,#30050d,#5f0c17)!important;
+  padding-block:101px 42px; min-height:340px;
+}
+#body-wrap #page-header:is(.post-bg,.not-home-page)::before {
+  background:url('/img/skybyte-2027.webp') right bottom / auto 100% no-repeat !important;
+  mask-image:linear-gradient(90deg,transparent 28%,#0003 53%,black 77%);
+  top:55px; height:calc(100% - 55px); right:0; left:auto;
+  width:min(100%,980px); opacity:.93;
+}
+#body-wrap #page-header :is(#page-site-info,#post-info) .new-year-note {
+  display:flex; align-items:center; gap:12px; margin-bottom:12px;
+  letter-spacing:.2em; color:var(--ny-gold); font-size:14px; line-height:1.25;
+}
+.new-year-note span {font:600 20px/1.1 "Times New Roman",serif; letter-spacing:.09em}
+.new-year-note::after {content:"";width:76px;height:1px;background:linear-gradient(90deg,#ffc971,transparent)}
+#body-wrap #page-header #page-site-info #site-title,
+#body-wrap #page-header.post-bg #post-info h1.post-title {color:#fff7e9!important;text-wrap:pretty}
+#body-wrap #page-header.post-bg #post-info #post-meta {padding-left:0}
+#body-wrap #page-header.post-bg #post-info #post-meta,
+#body-wrap #page-header.post-bg #post-info #post-meta * {color:#f8dcca!important}
+#body-wrap #page-header.post-bg #post-info #post-meta a:hover {color:var(--ny-gold)!important}
+@media (max-width:1100px) {
+  #body-wrap #page-header:is(.post-bg,.not-home-page)::before {
+    mask-image:linear-gradient(90deg,transparent 20%,#0002 55%,black 89%);
+  }
+}
+@media (max-width:768px) {
+  #body-wrap #page-header.not-top-img {height:56px}
+  #body-wrap #page-header:is(.post-bg,.not-home-page) {min-height:230px; padding-block:88px 32px}
+  #body-wrap #page-header:is(.post-bg,.not-home-page)::before {
+    background-position:85% bottom !important; mask-image:linear-gradient(100deg,transparent,#000); opacity:.29;
+  }
+  #body-wrap #page-header :is(#page-site-info,#post-info) .new-year-note {font-size:12px; margin-bottom:9px}
+  .new-year-note span {font-size:17px}
+}
+
+/* Article text, archive, sidebar, pagination and footer. */
+#content-inner #recent-posts .article-title .sticky {color:var(--ny-accent)}
+html[data-theme] #recent-posts .recent-post-item .recent-post-info > .article-title:hover,
+html[data-theme] #aside-content .card-announcement a,
+#content-inner :is(.article-sort-item-title,.aside-list .title):hover {color:var(--ny-accent)!important}
+#aside-content .card-info .avatar-img {background:var(--ny-wash); border-color:var(--ny-line); box-shadow:0 5px 15px #46131a10}
+#body-wrap #content-inner #aside-content #card-info-btn,
+#content-inner #article-container :is(.download-card-icon,.download-button.primary,.sb-copy-action,.vps-cta) {
+  background:var(--ny-red)!important; border-color:var(--ny-red)!important; box-shadow:none;
+}
+#aside-content .card-tag-cloud a {background:var(--ny-wash); color:var(--ny-accent)!important}
+#aside-content .card-tag-cloud a:hover {background:var(--ny-red)}
+#content-inner #article-container :is(h2,blockquote),
+#content-inner :is(.script-latest-update,.sb-guide-intro) {border-left-color:#d46336}
+#content-inner #article-container :is(p,li) > a:not([class]) {color:var(--ny-accent); border-color:currentColor}
+#content-inner #article-container .table-wrap thead th {background:#65252a; color:#fff9ea}
+html[data-theme] #content-inner #article-container .table-wrap tbody tr:nth-child(even) {--row-bg:var(--ny-paper)}
+@media (hover:hover) {
+  html[data-theme] #content-inner #article-container .table-wrap tbody tr:hover {--row-bg:var(--ny-wash)}
+}
+#content-inner :is(.article-sort-item,.article-sort-title)::before {border-color:var(--ny-accent)}
+#content-inner .article-sort-title::after {background:var(--ny-line)}
+#content-inner .tag-cloud-list a {background:var(--ny-wash)!important; opacity:1}
+#content-inner .tag-cloud-list a:is(:hover,:focus-visible) {background:var(--ny-red)!important; color:white!important}
+#aside-content #card-toc .toc-content .toc-link.active {box-shadow:none}
+#aside-content #card-toc .toc-content .toc-link:not(.active):hover,
+#post .post-copyright .post-copyright-meta, #post .post-copyright::before, #post .tag_share .post-meta__tags,
+#article-container li::marker, .search-dialog .search-nav, .search-dialog .search-nav .search-close-button:hover,
+.search-dialog .search-result-list .local-search-hit-item a:hover {color:var(--ny-accent)}
+#post .tag_share .post-meta__tags, .search-dialog .local-search-input input {border-color:var(--ny-accent)}
+#post .tag_share .post-meta__tags:hover {background:var(--ny-red);color:white}
+#rightside > div > button#darkmode {background:var(--ny-card); border-color:var(--ny-line); color:var(--ny-accent); box-shadow:0 4px 18px #46131a21}
+#footer a:hover {color:white}
+#pagination.pagination-post .pagination-related {background:#430811}
+#pagination.pagination-post .pagination-related .cover {
+  background:url('/img/skybyte-2027.webp') right center / cover no-repeat !important;
+}
+#pagination.pagination-post .info .info-1 .info-item-1 {color:var(--ny-gold)}
+#body-wrap #footer {background:linear-gradient(120deg,#29050e,#590e16 53%,#350610)!important; color:#ffead7}
+#footer a {color:#ffda9a}
